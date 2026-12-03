@@ -6,7 +6,7 @@ Page({
     id: '', editing: false, type: 'EXPENSE', amount: '0', categoryId: '', subcategoryId: '',
     occurredOn: isoToday(), today: isoToday(), note: '', paymentId: '', paymentIndex: 0,
     categories: [] as any[], allCategories: [] as any[], allTemplates: [] as any[], subcategories: [] as any[], payments: [] as any[], tags: [] as any[], selectedTags: [] as string[],
-    keys: ['1','2','3','⌫','4','5','6','清空','7','8','9','保存','.','0','00','保存'], saving: false,
+    keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'], saving: false,
   },
   async onLoad(query: Record<string, string>) {
     this.setData({ id: query.id || '', editing: Boolean(query.id) })
@@ -56,13 +56,10 @@ Page({
   },
   key(event: WechatMiniprogram.TouchEvent) {
     const key = event.currentTarget.dataset.key as string
-    if (key === '保存') return this.save()
-    if (key === '清空') return this.setData({ amount: '0' })
     if (key === '⌫') return this.setData({ amount: this.data.amount.length > 1 ? this.data.amount.slice(0, -1) : '0' })
     let amount = this.data.amount
     if (key === '.' && amount.includes('.')) return
     if (amount.includes('.') && amount.split('.')[1].length >= 2) return
-    if (key === '00' && amount === '0') return
     amount = amount === '0' && key !== '.' ? key : amount + key
     if (Number(amount) > 99999999.99) return
     this.setData({ amount })

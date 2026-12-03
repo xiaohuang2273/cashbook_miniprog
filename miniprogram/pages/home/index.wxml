@@ -9,10 +9,10 @@
   <view wx:if="{{budget}}" class="budget card" bindtap="openBudget"><view><text class="bold">本月预算</text><text>剩余 ￥{{budget.remaining}}</text></view><view class="progress"><view style="width:{{budget.progress}}%"></view></view></view>
   <view class="section-head"><view class="section-title">快捷记账模板</view><text bindtap="openTemplates">管理 ›</text></view>
   <scroll-view wx:if="{{templates.length}}" class="templates" scroll-x enhanced show-scrollbar="{{false}}"><view class="template-row"><view class="template" wx:for="{{templates}}" wx:key="id" data-id="{{item.id}}" bindtap="openTemplate" style="background:{{item.color}}22"><image src="{{item.icon}}"/><text class="bold">{{item.name}}</text><text>￥{{item.amount}}</text></view></view></scroll-view>
-  <empty-state wx:else text="还没有常用模板" action="创建模板" bind:action="openTemplates"/>
+  <empty-state wx:else text="还没有常用模板" action="创建模板" icon="/assets/icons/handcraft-star.svg" bind:action="openTemplates"/>
   <view class="section-head"><view class="section-title">今日支出 ￥{{todayTotal}}</view><text bindtap="openLedger">全部 ›</text></view>
   <view wx:if="{{todayItems.length}}" class="list card"><view class="item" wx:for="{{todayItems}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail"><view class="icon"><image src="{{item.icon}}"/></view><view class="item-copy"><text class="bold">{{item.category}}</text><text>{{item.note || item.occurred_on}}</text></view><text class="strong {{item.type==='INCOME'?'green':''}}">{{item.sign}}￥{{item.amount}}</text></view></view>
-  <empty-state wx:else text="今天还没有记录，记下第一笔吧" action="记一笔" bind:action="add"/>
+  <empty-state wx:else text="今天还没有记录，记下第一笔吧" action="记一笔" icon="/assets/icons/receipt-text.svg" bind:action="add"/>
   <button class="primary add-entry" bindtap="add">＋ 记一笔</button>
 </view>
 <app-nav current="home"/>

@@ -19,4 +19,11 @@ export function uuid(): string {
   return `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`
 }
 
-export const iconPath = (name = 'receipt-text') => `/assets/icons/${name}.svg`
+const ICON_ALIASES: Record<string, string> = {
+  gamepad: 'gamepad2',
+  repeat: 'rotate-ccw',
+  'more-horizontal': 'receipt-text',
+  briefcase: 'wallet',
+}
+
+export const iconPath = (name = 'receipt-text') => `/assets/icons/${ICON_ALIASES[name] || name}.svg`

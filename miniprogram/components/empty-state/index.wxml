@@ -1,1 +1,1 @@
-<view class="empty"><view class="sun">⌣</view><text>{{text}}</text><button wx:if="{{action}}" bindtap="act">{{action}}</button></view>
+<view class="empty"><view class="empty-icon"><image src="{{icon}}" mode="aspectFit"/></view><text>{{text}}</text><button wx:if="{{action}}" bindtap="act">{{action}}</button></view>

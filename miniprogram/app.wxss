@@ -2,7 +2,7 @@ page { background: #FFFCF5; color: #35241D; font-family: -apple-system, BlinkMac
 view, text, button, input, picker, canvas { box-sizing: border-box; }
 button { margin: 0; }
 button::after { border: none; }
-.page { min-height: 100vh; padding: calc(env(safe-area-inset-top) + 24rpx) 28rpx calc(env(safe-area-inset-bottom) + 150rpx); }
+.page { min-height: 100vh; padding: calc(env(safe-area-inset-top) + 88rpx) 28rpx calc(env(safe-area-inset-bottom) + 150rpx); }
 .page-title { position: relative; display: inline-block; margin: 12rpx 0 30rpx; font-size: 48rpx; line-height: 1.2; font-weight: 900; letter-spacing: 4rpx; }
 .page-title::after { content: ""; position: absolute; z-index: -1; left: 8rpx; right: -12rpx; bottom: -5rpx; height: 14rpx; border-radius: 50%; background: #FFCA28; transform: rotate(-3deg); }
 .header-row { display: flex; align-items: center; justify-content: space-between; }
