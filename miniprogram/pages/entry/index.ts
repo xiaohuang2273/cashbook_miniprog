@@ -12,8 +12,9 @@ Page({
     this.setData({ id: query.id || '', editing: Boolean(query.id) })
     try {
       const bootstrap = await request<any>('/api/bootstrap')
-      const roots = bootstrap.categories.filter((item: any) => !item.parent_id).map((item: any) => ({ ...item, iconPath: iconPath(item.icon) }))
-      this.setData({ allCategories: bootstrap.categories, allTemplates: bootstrap.templates, payments: bootstrap.payment_methods, tags: bootstrap.tags.map((tag: any) => ({ ...tag, selected: false })) })
+      const allCategories = bootstrap.categories.map((item: any) => ({ ...item, iconPath: iconPath(item.icon) }))
+      const roots = allCategories.filter((item: any) => !item.parent_id)
+      this.setData({ allCategories, allTemplates: bootstrap.templates, payments: bootstrap.payment_methods, tags: bootstrap.tags.map((tag: any) => ({ ...tag, selected: false })) })
       if (query.id) await this.loadTransaction(query.id, roots)
       else if (query.template) this.applyTemplate(bootstrap.templates.find((item: any) => item.id === query.template), roots)
       else this.applyType('EXPENSE', roots)
@@ -37,7 +38,7 @@ Page({
   },
   applyType(type: string, rootItems?: any[], selected = '') {
     const roots = rootItems || this.data.allCategories
-    const categories = roots.filter((item: any) => item.type === type).map((item: any) => ({ ...item, selected: item.id === selected }))
+    const categories = roots.filter((item: any) => !item.parent_id && item.type === type).map((item: any) => ({ ...item, iconPath: item.iconPath || iconPath(item.icon), selected: item.id === selected }))
     this.setData({ type, categories, categoryId: selected, subcategoryId: '', subcategories: [] })
   },
   switchType(event: WechatMiniprogram.TouchEvent) { this.applyType(event.currentTarget.dataset.type) },

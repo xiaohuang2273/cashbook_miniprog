@@ -19,12 +19,6 @@
 .progress view { height:100%; background:#A8D94F; border-radius:10rpx; }
 .section-head { display:flex; align-items:center; justify-content:space-between; }
 .section-head>text { color:#6B5B53; }
-.templates { width:100%; white-space:nowrap; }
-.template-row { display:inline-flex; gap:18rpx; padding:2rpx 4rpx 12rpx; }
-.template { display:inline-flex; width:150rpx; min-height:180rpx; padding:20rpx 12rpx; flex-direction:column; align-items:center; justify-content:center; gap:8rpx; border-radius:28rpx; background:#FFF4BD; }
-.template image { width:64rpx; height:64rpx; }
-.template .bold { max-width:130rpx; overflow:hidden; text-overflow:ellipsis; }
-.template text { font-size:24rpx; }
 .list { overflow:hidden; }
 .item { display:flex; align-items:center; min-height:104rpx; padding:14rpx 24rpx; border-bottom:2rpx solid #F5EFE8; }
 .item:last-child { border:0; }
@@ -33,3 +27,4 @@
 .item-copy { flex:1; display:flex; flex-direction:column; gap:4rpx; }
 .item-copy text { color:#8D817B; font-size:24rpx; }
 .add-entry { margin:34rpx auto 0; width:300rpx; }
+.home-page { height:100vh; min-height:0; overflow:hidden; }

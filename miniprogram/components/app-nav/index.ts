@@ -5,6 +5,5 @@ Component({
       const page = event.currentTarget.dataset.page as string
       wx.reLaunch({ url: `/pages/${page}/index` })
     },
-    add() { wx.navigateTo({ url: '/pages/entry/index' }) },
   },
 })

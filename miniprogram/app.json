@@ -7,7 +7,6 @@
     "pages/profile/index",
     "pages/detail/index",
     "pages/budget/index",
-    "pages/templates/index",
     "pages/backup/index",
     "pages/settings/index"
   ],
