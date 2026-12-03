@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/entry/index",
+    "pages/ledger/index",
+    "pages/statistics/index",
+    "pages/profile/index",
+    "pages/detail/index",
+    "pages/budget/index",
+    "pages/templates/index",
+    "pages/backup/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#FFFCF5",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

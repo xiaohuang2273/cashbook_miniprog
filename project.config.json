@@ -1,0 +1,12 @@
+{
+  "appid": "touristappid",
+  "projectname": "cashbook",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "setting": {
+    "useCompilerPlugins": ["typescript"],
+    "es6": true,
+    "minified": true,
+    "urlCheck": false
+  }
+}

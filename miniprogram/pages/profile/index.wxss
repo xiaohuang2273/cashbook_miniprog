@@ -1,0 +1,14 @@
+.profile-head { display:flex; align-items:center; gap:30rpx; padding:30rpx 20rpx 40rpx; }
+.profile-head .chick { flex:none; transform:scale(1.05); }
+.profile-head .page-title { margin-bottom:12rpx; }
+.profile-head text { color:#8D817B; }
+.menu { overflow:hidden; }
+.menu-item { display:flex; align-items:center; min-height:126rpx; padding:18rpx 24rpx; border-bottom:2rpx solid #F4EEE6; }
+.menu-item:last-child { border:0; }
+.menu-icon { width:72rpx; height:72rpx; margin-right:22rpx; padding:15rpx; border-radius:24rpx; background:#FFF4BD; }
+.menu-icon image { width:100%; height:100%; }
+.menu-item>view:nth-child(2) { flex:1; display:flex; flex-direction:column; gap:7rpx; }
+.menu-item>view:nth-child(2) text { color:#8D817B; font-size:23rpx; }
+.menu-item>text { font-size:40rpx; color:#B9AEA8; }
+.privacy { display:flex; flex-direction:column; gap:12rpx; margin-top:28rpx; padding:28rpx; border-radius:24rpx; background:#EAF8D0; }
+.privacy text { color:#5E6E4B; line-height:1.6; font-size:24rpx; }

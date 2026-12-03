@@ -1,0 +1,27 @@
+page { background: #FFFCF5; color: #35241D; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; font-size: 28rpx; }
+view, text, button, input, picker, canvas { box-sizing: border-box; }
+button { margin: 0; }
+button::after { border: none; }
+.page { min-height: 100vh; padding: calc(env(safe-area-inset-top) + 24rpx) 28rpx calc(env(safe-area-inset-bottom) + 150rpx); }
+.page-title { position: relative; display: inline-block; margin: 12rpx 0 30rpx; font-size: 48rpx; line-height: 1.2; font-weight: 900; letter-spacing: 4rpx; }
+.page-title::after { content: ""; position: absolute; z-index: -1; left: 8rpx; right: -12rpx; bottom: -5rpx; height: 14rpx; border-radius: 50%; background: #FFCA28; transform: rotate(-3deg); }
+.header-row { display: flex; align-items: center; justify-content: space-between; }
+.back { width: 72rpx; height: 72rpx; padding: 0; background: transparent; font-size: 58rpx; line-height: 72rpx; color: #35241D; }
+.card { background: #fff; border-radius: 28rpx; box-shadow: 0 8rpx 28rpx rgba(93, 63, 40, .08); }
+.section-title { margin: 34rpx 4rpx 20rpx; font-weight: 900; font-size: 34rpx; }
+.primary { min-height: 88rpx; padding: 0 34rpx; border-radius: 44rpx; background: #FFCA28; color: #35241D; font-size: 32rpx; font-weight: 900; line-height: 88rpx; }
+.secondary { min-height: 80rpx; padding: 0 28rpx; border: 2rpx solid #FFCA28; border-radius: 42rpx; background: #fff; color: #35241D; line-height: 76rpx; }
+.danger { color: #E94E45; border-color: #FF786B; background: #fff; }
+.muted { color: #8D817B; }
+.bold, .strong { font-weight: 800; }
+.green { color: #36A834; }
+.blue { color: #159FE0; }
+.empty-copy { text-align: center; color: #8D817B; padding: 48rpx 24rpx; }
+.form-row { display: flex; align-items: center; min-height: 92rpx; padding: 0 24rpx; border-bottom: 2rpx solid #F4EEE6; }
+.form-row:last-child { border-bottom: 0; }
+.form-label { width: 150rpx; font-weight: 700; }
+.form-control { flex: 1; text-align: right; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 64rpx; padding: 0 26rpx; border: 2rpx solid #FFCA28; border-radius: 34rpx; background: white; }
+.chick { position: relative; width: 112rpx; height: 104rpx; border: 6rpx solid #35241D; border-radius: 52% 52% 46% 46%; background: #FFE453; transform: rotate(2deg); }
+.chick::before { content: ""; position: absolute; left: 25rpx; top: 40rpx; width: 10rpx; height: 10rpx; border-radius: 50%; background: #35241D; box-shadow: 45rpx 0 #35241D; }
+.chick::after { content: "⌣"; position: absolute; left: 39rpx; top: 42rpx; color: #FF786B; font-size: 30rpx; font-weight: 900; }

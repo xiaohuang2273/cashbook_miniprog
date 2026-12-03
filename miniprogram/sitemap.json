@@ -1,0 +1,4 @@
+{
+  "desc": "Cashbook 自用小程序",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

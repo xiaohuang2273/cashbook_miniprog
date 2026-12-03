@@ -1,0 +1,1 @@
+<view class="empty"><view class="sun">⌣</view><text>{{text}}</text><button wx:if="{{action}}" bindtap="act">{{action}}</button></view>

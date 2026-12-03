@@ -1,0 +1,12 @@
+{
+  "name": "cashbook-miniprogram",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:backend": ".venv/bin/pytest -q backend/tests"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^4.1.0",
+    "typescript": "^5.7.2"
+  }
+}
