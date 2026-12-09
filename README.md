@@ -60,10 +60,10 @@ npm run test:backend
    ```bash
    docker compose -f deploy/compose.yml up -d --build
    docker compose -f deploy/compose.yml ps
-   curl http://127.0.0.1:8000/healthz
+   curl http://127.0.0.1:20000/healthz
    ```
 
-4. 将 `deploy/nginx-cashbook.conf.example` 合并到已有 HTTPS 反代。Compose 仅将 API 绑定到服务器回环地址，SQLite 持久化在 `/opt/cashbook/data/cashbook.db`。
+4. 将 HTTPS 反向代理指向服务器的 `127.0.0.1:20000`。Compose 仅将 API 绑定到服务器回环地址，SQLite 持久化在 `/opt/cashbook/data/cashbook.db`。
 5. 在微信公众平台配置 `https://你的域名` 为 request/download 合法域名，把 `miniprogram/config.ts` 改成相同 HTTPS 地址，并在 `project.config.json` 填写真实 AppID 后上传体验版。
 
 生产启动会拒绝默认令牌密钥和默认 OpenID。不要开放 SQLite 文件、容器内部端口或提交 `.env`。涉及 schema 变更前可手动执行 `sqlite3 /opt/cashbook/data/cashbook.db '.backup /opt/cashbook/data/pre-upgrade.db'`。
