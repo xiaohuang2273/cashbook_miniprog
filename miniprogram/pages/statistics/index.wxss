@@ -1,41 +1,51 @@
+.statistics-page { padding-left:28rpx; padding-right:28rpx; }
 .title-row { display:flex; justify-content:center; align-items:center; gap:8rpx; }
 .title-row image { width:58rpx; height:58rpx; }
-.period-tabs { display:grid; grid-template-columns:repeat(4,1fr); height:76rpx; border:2rpx solid #E9BF27; border-radius:40rpx; overflow:hidden; background:white; }
+.period-tabs { display:grid; grid-template-columns:repeat(4,1fr); height:70rpx; border:2rpx solid #E9BF27; border-radius:38rpx; overflow:hidden; background:white; }
 .period-tabs view { display:flex; align-items:center; justify-content:center; font-weight:800; border-right:2rpx solid #E9BF27; }
 .period-tabs view:last-child { border:0; }
 .period-tabs .active { background:#FFCA28; }
-.range { padding:24rpx 0; text-align:center; font-weight:700; }
+.range { padding:20rpx 0 16rpx; text-align:center; font-size:25rpx; font-weight:700; }
 .custom { display:flex; align-items:center; justify-content:center; gap:8rpx; padding:18rpx 0; }
 .custom .pill { min-width:190rpx; padding:0 10rpx; font-size:22rpx; }
 .custom button { padding:0 18rpx; background:#FFCA28; font-size:24rpx; }
-.mode { display:grid; grid-template-columns:1fr 1fr; width:400rpx; margin:0 auto 22rpx; padding:5rpx; border-radius:34rpx; background:#F2EDE7; font-size:24rpx; }
+.mode { display:grid; grid-template-columns:1fr 1fr; width:420rpx; margin:0 auto 20rpx; padding:5rpx; border-radius:34rpx; background:#F2EDE7; font-size:24rpx; }
 .mode view { padding:10rpx; text-align:center; border-radius:28rpx; }
 .mode .active { background:white; color:#BD8500; font-weight:800; }
 .totals { display:grid; grid-template-columns:1fr 1fr; overflow:hidden; }
-.totals view { display:flex; flex-direction:column; gap:6rpx; padding:24rpx; border-right:2rpx solid #F4EEE6; border-bottom:2rpx solid #F4EEE6; }
+.totals view { display:flex; min-height:108rpx; flex-direction:column; justify-content:center; gap:6rpx; padding:18rpx 24rpx; border-right:2rpx solid #F4EEE6; border-bottom:2rpx solid #F4EEE6; }
 .totals view:nth-child(even) { border-right:0; }
 .totals view:nth-child(n+3) { border-bottom:0; }
 .totals text { color:#8D817B; font-size:24rpx; }
 .totals .bold { font-size:32rpx; }
-.category-chart { display:flex; align-items:center; padding:24rpx 14rpx; }
-.ring-wrap { position:relative; width:360rpx; height:360rpx; }
-.ring { width:400rpx; height:400rpx; transform:scale(.9); transform-origin:left top; }
-.ring-wrap>view { position:absolute; left:78rpx; top:135rpx; width:200rpx; display:flex; flex-direction:column; align-items:center; pointer-events:none; }
-.ring-wrap .bold { font-size:28rpx; }
-.legend { flex:1; }
-.legend>view { display:flex; align-items:center; gap:10rpx; padding:9rpx 0; }
-.legend-dot { width:20rpx; height:20rpx; border-radius:50%; }
-.legend text { flex:1; }
-.legend .bold { font-size:24rpx; }
-.trend { padding:26rpx 14rpx 16rpx; }
+.category-chart { display:flex; align-items:center; gap:24rpx; min-height:300rpx; padding:26rpx 24rpx; overflow:hidden; }
+.ring-wrap { position:relative; width:260rpx; height:260rpx; flex:none; }
+.ring { width:260rpx; height:260rpx; }
+.ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
+.ring-center>text:first-child { color:#8D817B; font-size:22rpx; }
+.ring-wrap .bold { max-width:190rpx; overflow:hidden; text-overflow:ellipsis; font-size:27rpx; white-space:nowrap; }
+.legend { min-width:0; flex:1; }
+.legend>view { display:flex; min-width:0; align-items:center; gap:10rpx; padding:10rpx 0; border-bottom:2rpx solid #F7F1EA; }
+.legend>view:last-child { border-bottom:0; }
+.legend-dot { width:16rpx; height:16rpx; flex:none; border-radius:50%; }
+.legend-name { min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.legend-value { display:flex; flex:none; flex-direction:column; align-items:flex-end; color:#8D817B; font-size:19rpx; }
+.legend-value .bold { color:#35241D; font-size:23rpx; }
+.trend { padding:22rpx 18rpx 16rpx; overflow:hidden; }
 .trend-legend{display:flex;justify-content:flex-end;gap:20rpx;color:#FFB800;font-size:21rpx}.trend-legend text+text{color:#52BFFF}
-.bars { display:flex; min-width:100%; height:270rpx; align-items:flex-end; gap:12rpx; }
-.bar { width:76rpx; flex:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; }
+.bars { display:flex; min-width:100%; height:238rpx; align-items:flex-end; justify-content:space-around; gap:10rpx; }
+.bar { width:72rpx; flex:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; }
 .bar-value { width:100rpx; overflow:hidden; text-overflow:ellipsis; text-align:center; font-size:18rpx; color:#8D817B; }
-.bar-pair{display:flex;align-items:flex-end;gap:4rpx}.bar-stick { width:34rpx; min-height:4rpx; margin:5rpx 0 8rpx; border-radius:12rpx 12rpx 4rpx 4rpx; background:linear-gradient(#FFD84D,#FFB800); }.refund-bar{background:linear-gradient(#8CDBFF,#52BFFF)}
+.bar-pair{display:flex;align-items:flex-end;gap:4rpx}.bar-stick { width:30rpx; min-height:4rpx; margin:5rpx 0 8rpx; border-radius:12rpx 12rpx 4rpx 4rpx; background:linear-gradient(#FFD84D,#FFB800); }.refund-bar{background:linear-gradient(#8CDBFF,#52BFFF)}
 .bar text { font-size:20rpx; }
-.note { position:relative; min-height:230rpx; margin-top:34rpx; padding:34rpx 160rpx 30rpx 28rpx; border-radius:32rpx; background:linear-gradient(150deg,#FFF4BD,#FFE88C); transform:rotate(-1deg); }
+.note { position:relative; min-height:210rpx; margin-top:30rpx; padding:30rpx 150rpx 26rpx 28rpx; border-radius:32rpx; background:linear-gradient(150deg,#FFF4BD,#FFE88C); transform:rotate(-.5deg); }
 .note>image { position:absolute; left:24rpx; top:70rpx; width:210rpx; height:30rpx; }
 .note-title { position:relative; font-size:34rpx; font-weight:900; }
 .note>text { display:block; margin-top:18rpx; line-height:1.6; }
 .note-chick { position:absolute; right:28rpx; bottom:18rpx; transform:scale(.9); }
+
+@media (max-width:360px) {
+  .category-chart { gap:14rpx; padding:22rpx 16rpx; }
+  .ring-wrap, .ring { width:230rpx; height:230rpx; }
+  .legend-name { max-width:90rpx; }
+}

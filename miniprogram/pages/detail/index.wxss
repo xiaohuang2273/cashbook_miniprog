@@ -1,19 +1,33 @@
-.spacer { width:72rpx; }
-.amount-card { position:relative; padding:42rpx 30rpx; text-align:center; background:linear-gradient(145deg,#FFE45A,#FFCA28); }
-.amount-card>text { font-weight:800; }
-.amount-card>view:nth-child(2) { margin:12rpx 0; font-size:62rpx; font-weight:900; }
-.net { font-size:26rpx; }
-.status { position:absolute; right:20rpx; top:20rpx; padding:8rpx 16rpx; border-radius:18rpx; background:rgba(255,255,255,.75); font-size:22rpx; }
-.detail { margin-top:24rpx; padding:8rpx 24rpx; }
-.detail>view { display:flex; justify-content:space-between; gap:24rpx; padding:24rpx 0; border-bottom:2rpx solid #F4EEE6; }
+.detail-page { padding-left:28rpx; padding-right:28rpx; }
+.detail-page .header-row { position:relative; justify-content:center; min-height:80rpx; }
+.detail-page .header-row .back { position:absolute; left:0; top:0; }
+.detail-page .header-row .page-title { margin:6rpx 0 26rpx; }
+.spacer { display:none; }
+.amount-card { position:relative; min-height:218rpx; padding:46rpx 30rpx 34rpx; text-align:center; background:linear-gradient(145deg,#FFE45A,#FFCA28); }
+.amount-kind { font-size:27rpx; font-weight:800; }
+.amount-value { margin:12rpx 0 8rpx; font-size:62rpx; line-height:1.1; font-weight:900; }
+.net { font-size:24rpx; color:#6F5520; }
+.status { position:absolute; right:18rpx; top:18rpx; padding:8rpx 16rpx; border-radius:18rpx; background:rgba(255,255,255,.78); font-size:21rpx; }
+.detail { margin-top:22rpx; padding:6rpx 24rpx; }
+.detail>view { display:flex; align-items:flex-start; justify-content:space-between; gap:24rpx; padding:21rpx 0; border-bottom:2rpx solid #F4EEE6; }
 .detail>view:last-child { border:0; }
 .detail text { color:#8D817B; }
-.detail .bold { max-width:450rpx; text-align:right; }
+.detail .bold { min-width:0; max-width:450rpx; overflow-wrap:anywhere; text-align:right; color:#35241D; }
 .refund-list { overflow:hidden; }
 .refund-row { display:flex; justify-content:space-between; align-items:center; padding:22rpx 24rpx; border-bottom:2rpx solid #F4EEE6; }
 .refund-row>view { display:flex; flex-direction:column; gap:5rpx; }
 .refund-row .bold { color:#159FE0; }
 .refund-row text { font-size:24rpx; color:#8D817B; }
 .refund-row.deleted { opacity:.5; }
-.actions { display:grid; grid-template-columns:1fr 1fr; gap:16rpx; margin-top:30rpx; }
-.actions button:last-child { grid-column:1/-1; }
+.actions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16rpx; width:100%; margin-top:26rpx; }
+.actions button { width:100%; min-width:0; padding:0 12rpx; font-size:28rpx; white-space:nowrap; }
+.actions button:last-child { grid-column:1/-1; width:62%; margin:0 auto; }
+.detail-page>.primary { display:block; width:72%; margin:28rpx auto 0; }
+
+@media (max-height:750px) {
+  .detail-page { padding-top:calc(env(safe-area-inset-top) + 64rpx); }
+  .amount-card { min-height:184rpx; padding:34rpx 24rpx 26rpx; }
+  .amount-value { font-size:54rpx; }
+  .detail>view { padding:16rpx 0; }
+  .actions { margin-top:20rpx; }
+}
