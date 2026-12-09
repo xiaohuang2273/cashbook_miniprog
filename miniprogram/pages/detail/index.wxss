@@ -5,7 +5,7 @@
 .spacer { display:none; }
 .amount-card { position:relative; min-height:218rpx; padding:46rpx 30rpx 34rpx; text-align:center; background:linear-gradient(145deg,#FFE45A,#FFCA28); }
 .amount-kind { font-size:27rpx; font-weight:800; }
-.amount-value { margin:12rpx 0 8rpx; font-size:62rpx; line-height:1.1; font-weight:900; }
+.amount-value { max-width:100%; margin:12rpx 0 8rpx; overflow:hidden; text-overflow:ellipsis; font-size:58rpx; line-height:1.15; font-weight:900; white-space:nowrap; }
 .net { font-size:24rpx; color:#6F5520; }
 .status { position:absolute; right:18rpx; top:18rpx; padding:8rpx 16rpx; border-radius:18rpx; background:rgba(255,255,255,.78); font-size:21rpx; }
 .detail { margin-top:22rpx; padding:6rpx 24rpx; }
@@ -21,7 +21,10 @@
 .refund-row.deleted { opacity:.5; }
 .actions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16rpx; width:100%; margin-top:26rpx; }
 .actions button { width:100%; min-width:0; padding:0 12rpx; font-size:28rpx; white-space:nowrap; }
-.actions button:last-child { grid-column:1/-1; width:62%; margin:0 auto; }
+.actions .edit-action { border-color:#FFCA28; background:#FFCA28; font-weight:800; }
+.actions.has-refund button:last-child { grid-column:1/-1; width:62%; margin:0 auto; }
+.actions.simple { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.actions.simple button:last-child { grid-column:auto; width:100%; margin:0; }
 .detail-page>.primary { display:block; width:72%; margin:28rpx auto 0; }
 
 @media (max-height:750px) {
