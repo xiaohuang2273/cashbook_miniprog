@@ -2,7 +2,7 @@
 .spacer { display:none; }
 .header-row { position:relative; flex:0 0 64rpx; justify-content:center; }
 .header-row .page-title { margin:0; font-size:40rpx; line-height:60rpx; }
-.header-row .back { position:absolute; left:0; top:0; width:64rpx; min-width:0; height:60rpx; margin:0; padding:0; line-height:54rpx; }
+.header-row .back { position:absolute; left:-20rpx; top:0; width:64rpx; min-width:0; height:60rpx; margin:0; padding:0; line-height:54rpx; }
 .type-tabs { display:grid; grid-template-columns:1fr 1fr; width:540rpx; height:72rpx; margin:8rpx auto 14rpx; padding:4rpx; border:2rpx solid #FFCA28; border-radius:38rpx; background:#FFF9E2; }
 .type-tabs view { display:flex; align-items:center; justify-content:center; border-radius:28rpx; font-size:28rpx; font-weight:800; }
 .type-tabs .active { background:#FFCA28; box-shadow:0 4rpx 14rpx rgba(255,202,40,.3); }

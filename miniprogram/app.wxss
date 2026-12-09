@@ -5,8 +5,9 @@ button::after { border: none; }
 .page { min-height: 100vh; padding: calc(env(safe-area-inset-top) + 88rpx) 28rpx calc(env(safe-area-inset-bottom) + 150rpx); }
 .page-title { position: relative; display: inline-block; margin: 12rpx 0 30rpx; font-size: 48rpx; line-height: 1.2; font-weight: 900; letter-spacing: 4rpx; }
 .page-title::after { content: ""; position: absolute; z-index: -1; left: 8rpx; right: -12rpx; bottom: -5rpx; height: 14rpx; border-radius: 50%; background: #FFCA28; transform: rotate(-3deg); }
-.header-row { display: flex; align-items: center; justify-content: space-between; }
-.back { width: 72rpx; height: 72rpx; padding: 0; background: transparent; font-size: 58rpx; line-height: 72rpx; color: #35241D; }
+.header-row { position: relative; display: flex; width: 100%; align-items: center; justify-content: center; }
+.header-row .back { position: absolute; z-index: 2; left: -20rpx; top: 4rpx; width: 72rpx; min-width: 0; height: 72rpx; margin: 0; padding: 0; background: transparent; font-size: 58rpx; line-height: 68rpx; color: #35241D; }
+.header-row .spacer { display: none; }
 .card { background: #fff; border-radius: 28rpx; box-shadow: 0 8rpx 28rpx rgba(93, 63, 40, .08); }
 .section-title { margin: 34rpx 4rpx 20rpx; font-weight: 900; font-size: 34rpx; }
 .primary { min-height: 88rpx; padding: 0 34rpx; border-radius: 44rpx; background: #FFCA28; color: #35241D; font-size: 32rpx; font-weight: 900; line-height: 88rpx; }

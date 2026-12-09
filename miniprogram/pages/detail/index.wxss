@@ -1,6 +1,6 @@
 .detail-page { padding-left:28rpx; padding-right:28rpx; }
 .detail-page .header-row { position:relative; justify-content:center; min-height:80rpx; }
-.detail-page .header-row .back { position:absolute; left:0; top:0; }
+.detail-page .header-row .back { position:absolute; left:-20rpx; top:0; }
 .detail-page .header-row .page-title { margin:6rpx 0 26rpx; }
 .spacer { display:none; }
 .amount-card { position:relative; min-height:218rpx; padding:46rpx 30rpx 34rpx; text-align:center; background:linear-gradient(145deg,#FFE45A,#FFCA28); }
