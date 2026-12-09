@@ -18,9 +18,9 @@
 .totals view:nth-child(n+3) { border-bottom:0; }
 .totals text { color:#8D817B; font-size:24rpx; }
 .totals .bold { font-size:32rpx; }
-.category-chart { display:flex; align-items:center; gap:24rpx; min-height:300rpx; padding:26rpx 24rpx; overflow:hidden; }
-.ring-wrap { position:relative; width:260rpx; height:260rpx; flex:none; }
-.ring { width:260rpx; height:260rpx; }
+.category-chart { display:flex; align-items:center; gap:30rpx; min-height:280rpx; padding:26rpx 28rpx; overflow:hidden; }
+.ring-wrap { position:relative; width:220rpx; height:220rpx; flex:none; overflow:hidden; }
+.ring { display:block; width:220rpx; height:220rpx; }
 .ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
 .ring-center>text:first-child { color:#8D817B; font-size:22rpx; }
 .ring-wrap .bold { max-width:190rpx; overflow:hidden; text-overflow:ellipsis; font-size:27rpx; white-space:nowrap; }
@@ -46,6 +46,6 @@
 
 @media (max-width:360px) {
   .category-chart { gap:14rpx; padding:22rpx 16rpx; }
-  .ring-wrap, .ring { width:230rpx; height:230rpx; }
+  .ring-wrap, .ring { width:200rpx; height:200rpx; }
   .legend-name { max-width:90rpx; }
 }

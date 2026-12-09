@@ -34,18 +34,34 @@ Page({
       const max = Math.max(...result.trend.map((item: any) => Math.max(item.expense_cents, item.refund_cents, 0)), 1)
       const categories = result.categories.map((item: any) => ({ ...item, amount: money(item.amount_cents), percent: (item.ratio * 100).toFixed(1), width: Math.max(item.ratio * 100, 2) }))
       const trend = result.trend.map((item: any) => ({ ...item, label: item.date.slice(5).replace('-', '/'), amount: money(item.expense_cents), refund: money(item.refund_cents), height: Math.max(Math.round(Math.max(item.expense_cents, 0) / max * 140), 4), refundHeight: item.refund_cents ? Math.max(Math.round(item.refund_cents / max * 140), 4) : 0 }))
-      this.setData({ loading: false, rangeLabel: `${range.start} — ${range.end}`, totals: { income: money(result.totals.income_cents), expense: money(result.totals.expense_cents), balance: money(result.totals.balance_cents), refund: money(result.totals.refund_cents) }, categories, trend, summary: result.summary })
-      this.drawRing(categories)
+      this.setData({ loading: false, rangeLabel: `${range.start} — ${range.end}`, totals: { income: money(result.totals.income_cents), expense: money(result.totals.expense_cents), balance: money(result.totals.balance_cents), refund: money(result.totals.refund_cents) }, categories, trend, summary: result.summary }, () => this.drawRing(categories))
     } catch (error) { this.setData({ loading: false }); wx.showToast({ title: (error as Error).message, icon: 'none' }) }
   },
   drawRing(categories: any[]) {
-    const ctx = wx.createCanvasContext('ring', this)
-    const windowWidth = wx.getWindowInfo().windowWidth
-    const size = windowWidth * 260 / 750
-    const center = size / 2, radius = size * .36, lineWidth = size * .15
-    if (!categories.length) { ctx.setStrokeStyle('#F2EDE7'); ctx.setLineWidth(lineWidth); ctx.beginPath(); ctx.arc(center, center, radius, 0, Math.PI*2); ctx.stroke(); ctx.draw(); return }
-    let angle = -Math.PI / 2
-    categories.forEach(item => { const next = angle + item.ratio * Math.PI * 2; ctx.setStrokeStyle(item.color); ctx.setLineWidth(lineWidth); ctx.setLineCap('butt'); ctx.beginPath(); ctx.arc(center, center, radius, angle, next); ctx.stroke(); angle = next })
-    ctx.draw()
+    wx.createSelectorQuery().in(this).select('#ring').fields({ node: true, size: true }).exec((result: any[]) => {
+      const target = result[0]
+      if (!target?.node || !target.width || !target.height) return
+      const canvas = target.node
+      const ratio = wx.getWindowInfo().pixelRatio
+      canvas.width = Math.round(target.width * ratio)
+      canvas.height = Math.round(target.height * ratio)
+      const ctx = canvas.getContext('2d')
+      ctx.scale(ratio, ratio)
+      const centerX = target.width / 2
+      const centerY = target.height / 2
+      const lineWidth = Math.min(target.width, target.height) * .22
+      const radius = (Math.min(target.width, target.height) - lineWidth) / 2 - 2
+      let angle = -Math.PI / 2
+      categories.forEach(item => {
+        const next = angle + item.ratio * Math.PI * 2
+        ctx.strokeStyle = item.color
+        ctx.lineWidth = lineWidth
+        ctx.lineCap = 'butt'
+        ctx.beginPath()
+        ctx.arc(centerX, centerY, radius, angle, next)
+        ctx.stroke()
+        angle = next
+      })
+    })
   },
 })
