@@ -21,9 +21,7 @@ export function uuid(): string {
 
 const ICON_ALIASES: Record<string, string> = {
   gamepad: 'gamepad2',
-  repeat: 'rotate-ccw',
-  'more-horizontal': 'receipt-text',
-  briefcase: 'wallet',
+  'more-horizontal': 'ellipsis',
 }
 
 export const iconPath = (name = 'receipt-text') => `/assets/icons/${ICON_ALIASES[name] || name}.svg`

@@ -8,6 +8,10 @@
 .type-tabs .active { background:#FFCA28; box-shadow:0 4rpx 14rpx rgba(255,202,40,.3); }
 .amount { margin:0 0 6rpx; text-align:center; font-size:54rpx; line-height:1.1; font-weight:900; }
 .amount text { font-size:34rpx; }
+.load-state { display:flex; flex:1; min-height:300rpx; flex-direction:column; align-items:center; justify-content:center; gap:20rpx; color:#8D817B; text-align:center; }
+.load-state image { width:64rpx; height:64rpx; }
+.load-state button { min-width:220rpx; margin:0; }
+.load-state.error text { max-width:560rpx; }
 .categories { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6rpx 8rpx; width:100%; }
 .category { display:flex; min-width:0; flex-direction:column; align-items:center; gap:0; font-size:22rpx; line-height:28rpx; font-weight:700; }
 .category>view { display:flex; align-items:center; justify-content:center; width:72rpx; height:50rpx; border:3rpx solid transparent; border-radius:22rpx 28rpx 20rpx 26rpx; }

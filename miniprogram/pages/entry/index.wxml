@@ -2,6 +2,9 @@
   <view class="header-row"><button class="back" bindtap="back">‹</button><view class="page-title">{{editing?'编辑账单':'记一笔'}}</view><view class="spacer"></view></view>
   <view class="type-tabs"><view class="{{type==='EXPENSE'?'active':''}}" data-type="EXPENSE" bindtap="switchType">支出</view><view class="{{type==='INCOME'?'active':''}}" data-type="INCOME" bindtap="switchType">收入</view></view>
   <view class="amount"><text>￥</text>{{amount}}</view>
+  <view wx:if="{{loading}}" class="load-state"><text>正在加载分类和支付方式…</text></view>
+  <view wx:elif="{{loadError}}" class="load-state error"><image src="/assets/icons/rotate-ccw.svg"/><text>{{loadError}}</text><button class="secondary" bindtap="retry">重新加载</button></view>
+  <block wx:else>
   <view class="categories"><view class="category {{item.selected?'selected':''}}" wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseCategory"><view style="background:{{item.color}}33"><image src="{{item.iconPath}}"/></view><text>{{item.name}}</text></view></view>
   <scroll-view wx:if="{{subcategories.length}}" class="sub-scroll" scroll-x><view class="subs"><view class="pill {{item.selected?'selected':''}}" wx:for="{{subcategories}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseSub">{{item.name}}</view></view></scroll-view>
   <view class="details card">
@@ -12,4 +15,5 @@
   <view wx:if="{{tags.length}}" class="tag-row"><view class="tag {{item.selected?'selected':''}}" wx:for="{{tags}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleTag"># {{item.name}}</view></view>
   <view class="keypad"><button wx:for="{{keys}}" wx:key="index" data-key="{{item}}" bindtap="key" class="{{item==='⌫'?'delete':''}}">{{item}}</button></view>
   <view class="save-bar"><button class="primary confirm" bindtap="save" loading="{{saving}}" disabled="{{saving}}">{{editing?'确认更新':'确认记账'}}</button></view>
+  </block>
 </view>

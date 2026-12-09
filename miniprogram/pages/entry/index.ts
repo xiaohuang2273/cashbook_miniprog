@@ -5,20 +5,29 @@ Page({
   data: {
     id: '', editing: false, type: 'EXPENSE', amount: '0', categoryId: '', subcategoryId: '',
     occurredOn: isoToday(), today: isoToday(), note: '', paymentId: '', paymentIndex: 0,
-    categories: [] as any[], allCategories: [] as any[], allTemplates: [] as any[], subcategories: [] as any[], payments: [] as any[], tags: [] as any[], selectedTags: [] as string[],
-    keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'], saving: false,
+    categories: [] as any[], allCategories: [] as any[], subcategories: [] as any[], payments: [] as any[], tags: [] as any[], selectedTags: [] as string[],
+    keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'], saving: false, loading: true, loadError: '',
   },
   async onLoad(query: Record<string, string>) {
     this.setData({ id: query.id || '', editing: Boolean(query.id) })
+    await this.loadBootstrap()
+  },
+  async loadBootstrap() {
+    this.setData({ loading: true, loadError: '' })
     try {
       const bootstrap = await request<any>('/api/bootstrap')
-      const allCategories = bootstrap.categories.map((item: any) => ({ ...item, iconPath: iconPath(item.icon) }))
+      const allCategories = bootstrap.categories.filter((item: any) => item.is_active).map((item: any) => ({ ...item, iconPath: iconPath(item.icon) }))
       const roots = allCategories.filter((item: any) => !item.parent_id)
-      this.setData({ allCategories, allTemplates: bootstrap.templates, payments: bootstrap.payment_methods, tags: bootstrap.tags.map((tag: any) => ({ ...tag, selected: false })) })
-      if (query.id) await this.loadTransaction(query.id, roots)
-      else if (query.template) this.applyTemplate(bootstrap.templates.find((item: any) => item.id === query.template), roots)
+      const payments = bootstrap.payment_methods.filter((item: any) => item.is_active)
+      this.setData({ allCategories, payments, paymentId: payments[0]?.id || '', paymentIndex: 0, tags: bootstrap.tags.filter((tag: any) => tag.is_active).map((tag: any) => ({ ...tag, selected: false })) })
+      if (this.data.id) await this.loadTransaction(this.data.id, roots)
       else this.applyType('EXPENSE', roots)
-    } catch (error) { wx.showToast({ title: (error as Error).message, icon: 'none' }) }
+      this.setData({ loading: false })
+    } catch (error) {
+      const message = (error as Error).message
+      this.setData({ loading: false, loadError: message })
+      wx.showToast({ title: message, icon: 'none', duration: 3000 })
+    }
   },
   async loadTransaction(id: string, roots: any[]) {
     const item = await request<any>(`/api/transactions/${id}`)
@@ -28,13 +37,6 @@ Page({
     this.setData({ amount, categoryId: item.category_id, subcategoryId: item.subcategory_id || '', occurredOn: item.occurred_on, note: item.note, paymentId: item.payment_method_id || '', selectedTags: selected, tags: this.data.tags.map((tag: any) => ({ ...tag, selected: selected.includes(tag.id) })) })
     this.syncPaymentIndex(item.payment_method_id)
     this.syncSubs(item.category_id)
-  },
-  applyTemplate(template: any, roots: any[]) {
-    if (!template) return this.applyType('EXPENSE', roots)
-    this.applyType(template.type, roots, template.category_id)
-    const selected = template.tag_ids || []
-    this.setData({ amount: template.amount_cents ? money(template.amount_cents).replace(/,/g, '') : '0', categoryId: template.category_id, subcategoryId: template.subcategory_id || '', note: template.note || '', paymentId: template.payment_method_id || '', selectedTags: selected, tags: this.data.tags.map((tag: any) => ({ ...tag, selected: selected.includes(tag.id) })) })
-    this.syncPaymentIndex(template.payment_method_id); this.syncSubs(template.category_id)
   },
   applyType(type: string, rootItems?: any[], selected = '') {
     const roots = rootItems || this.data.allCategories
@@ -76,6 +78,7 @@ Page({
     const selected = this.data.selectedTags.includes(id) ? this.data.selectedTags.filter(item => item !== id) : [...this.data.selectedTags, id]
     this.setData({ selectedTags: selected, tags: this.data.tags.map((tag: any) => ({ ...tag, selected: selected.includes(tag.id) })) })
   },
+  retry() { this.loadBootstrap() },
   async save() {
     if (this.data.saving) return
     const cents = Math.round(Number(this.data.amount) * 100)
