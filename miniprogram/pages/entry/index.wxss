@@ -12,40 +12,49 @@
 .load-state image { width:64rpx; height:64rpx; }
 .load-state button { min-width:220rpx; margin:0; }
 .load-state.error text { max-width:560rpx; }
-.categories { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16rpx 12rpx; width:100%; }
-.category { display:flex; min-width:0; flex-direction:column; align-items:center; gap:5rpx; font-size:25rpx; line-height:32rpx; font-weight:700; }
-.category>view { display:flex; align-items:center; justify-content:center; width:92rpx; height:66rpx; border:3rpx solid transparent; border-radius:28rpx 34rpx 26rpx 32rpx; }
+.entry-content { display:flex; min-height:0; flex:1; flex-direction:column; }
+.categories { display:grid; min-height:0; flex:1; grid-template-columns:repeat(3,minmax(0,1fr)); align-content:space-evenly; gap:14rpx 12rpx; width:100%; padding:6rpx 0; }
+.category { display:flex; min-width:0; flex-direction:column; align-items:center; gap:6rpx; font-size:27rpx; line-height:34rpx; font-weight:700; }
+.category>view { display:flex; align-items:center; justify-content:center; width:104rpx; height:76rpx; border:3rpx solid transparent; border-radius:30rpx 36rpx 28rpx 34rpx; }
 .category.selected>view { border-color:#FFCA28; box-shadow:0 5rpx 0 #E5AE00; }
-.category image { width:50rpx; height:50rpx; }
+.category image { width:58rpx; height:58rpx; }
 .sub-scroll { height:50rpx; margin:6rpx 0 0; white-space:nowrap; }
 .subs { display:inline-flex; gap:14rpx; padding:4rpx; }
 .subs .pill { min-height:40rpx; padding:0 20rpx; font-size:22rpx; }
 .pill.selected { background:#FFCA28; }
-.details { flex:none; margin-top:20rpx; overflow:hidden; }
-.entry-page .form-row { min-height:68rpx; padding:0 22rpx; font-size:25rpx; }
+.details { flex:none; margin-top:12rpx; overflow:hidden; }
+.entry-page .form-row { min-height:72rpx; padding:0 22rpx; font-size:26rpx; }
 .entry-page .form-label { width:124rpx; }
 .form-row image { width:30rpx; height:30rpx; margin-right:14rpx; }
 .tag-row { display:flex; max-height:44rpx; flex-wrap:nowrap; gap:8rpx; margin:4rpx 0; overflow:hidden; }
 .tag { flex:none; padding:6rpx 16rpx; border-radius:22rpx; background:#F4EEE6; font-size:20rpx; }
 .tag.selected { background:#DFF4B3; color:#2E6D20; }
-.keypad { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10rpx 12rpx; width:100%; margin-top:24rpx; }
-.keypad button { width:100%; min-width:0; height:70rpx; margin:0; padding:0; border:2rpx solid #E9E0D8; border-radius:18rpx; background:white; color:#35241D; font-size:30rpx; font-weight:800; line-height:66rpx; }
+.keypad { display:grid; height:340rpx; flex:none; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); gap:12rpx; width:100%; margin-top:18rpx; }
+.keypad button { display:flex; width:100%; min-width:0; height:100%; margin:0; padding:0; align-items:center; justify-content:center; border:2rpx solid #E9E0D8; border-radius:20rpx; background:white; color:#35241D; font-size:34rpx; font-weight:800; line-height:1; }
 .keypad .delete { color:#E45D52; }
-.save-bar { flex:none; padding-top:14rpx; }
-.confirm { width:400rpx; min-height:76rpx; margin:0 auto; line-height:76rpx; box-shadow:0 8rpx 22rpx rgba(255,202,40,.28); }
+.save-bar { flex:none; padding-top:16rpx; }
+.confirm { width:440rpx; min-height:84rpx; margin:0 auto; line-height:84rpx; box-shadow:0 8rpx 22rpx rgba(255,202,40,.28); }
 
-@media (max-height:750px) {
-  .entry-page { padding-top:calc(env(safe-area-inset-top) + 58rpx); }
-  .type-tabs { height:58rpx; margin:2rpx auto 5rpx; }
-  .amount { margin-bottom:5rpx; font-size:52rpx; }
-  .categories { gap:5rpx 8rpx; }
-  .category { gap:0; font-size:21rpx; line-height:26rpx; }
+@media (min-height:850px) {
+  .categories { gap:20rpx 14rpx; padding:12rpx 0; }
+  .category>view { width:112rpx; height:82rpx; }
+  .category image { width:62rpx; height:62rpx; }
+  .keypad { height:380rpx; gap:14rpx; }
+  .keypad button { font-size:36rpx; }
+}
+
+@media (max-height:620px) {
+  .entry-page { padding-top:calc(env(safe-area-inset-top) + 54rpx); }
+  .type-tabs { height:58rpx; margin:2rpx auto 4rpx; }
+  .amount { margin-bottom:4rpx; font-size:50rpx; }
+  .categories { gap:4rpx 8rpx; padding:0; }
+  .category { gap:0; font-size:21rpx; line-height:25rpx; }
   .category>view { width:70rpx; height:46rpx; }
   .category image { width:36rpx; height:36rpx; }
-  .details { margin-top:6rpx; }
-  .entry-page .form-row { min-height:54rpx; }
-  .keypad { gap:5rpx 8rpx; margin-top:8rpx; }
-  .keypad button { height:54rpx; line-height:50rpx; }
-  .save-bar { padding-top:6rpx; }
-  .confirm { min-height:62rpx; line-height:62rpx; }
+  .details { margin-top:4rpx; }
+  .entry-page .form-row { min-height:52rpx; }
+  .keypad { height:224rpx; gap:5rpx 8rpx; margin-top:7rpx; }
+  .keypad button { border-radius:14rpx; font-size:28rpx; }
+  .save-bar { padding-top:5rpx; }
+  .confirm { min-height:60rpx; line-height:60rpx; }
 }
