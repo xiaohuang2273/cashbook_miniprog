@@ -1,7 +1,10 @@
 import { downloadFile, request } from '../../services/api'
+import { getNavMetrics } from '../../utils/layout'
+
+const nav = getNavMetrics()
 
 Page({
-  data: { lastFile: '', lastFileName: '', importing: false, exporting: false },
+  data: { headerTop: nav.headerTop, headerHeight: nav.headerHeight, lastFile: '', lastFileName: '', importing: false, exporting: false },
   promptShare(title: string, content: string, filePath: string, fileName: string) {
     this.setData({ lastFile: filePath, lastFileName: fileName })
     wx.showModal({

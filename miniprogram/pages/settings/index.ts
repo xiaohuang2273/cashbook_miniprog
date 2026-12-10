@@ -1,8 +1,13 @@
 import { request } from '../../services/api'
 import { iconPath, money } from '../../utils/format'
+import { getNavMetrics } from '../../utils/layout'
+
+const nav = getNavMetrics()
 
 Page({
   data: {
+    headerTop: nav.headerTop,
+    headerHeight: nav.headerHeight,
     tab: 'categories',
     categories: [] as any[],
     tags: [] as any[],

@@ -1,5 +1,6 @@
 import { request } from '../../services/api'
 import { iconPath, isoToday, money, monthRange } from '../../utils/format'
+import { getNavMetrics } from '../../utils/layout'
 
 const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
 
@@ -11,7 +12,7 @@ function formatTime(iso?: string): string {
 }
 
 Page({
-  data: { month: isoToday().slice(0, 7), type: '', search: '', groups: [] as any[], totals: { expense: '0.00', income: '0.00', balance: '0.00' }, loading: true },
+  data: { pageTop: getNavMetrics().tabPageTop, month: isoToday().slice(0, 7), type: '', search: '', groups: [] as any[], totals: { expense: '0.00', income: '0.00', balance: '0.00' }, loading: true },
   onShow() { this.load() },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()) },
   async load() {

@@ -1,12 +1,16 @@
 import { request } from '../../services/api'
 import { iconPath, isoToday, money, uuid } from '../../utils/format'
+import { getNavMetrics } from '../../utils/layout'
+
+const nav = getNavMetrics()
 
 Page({
   data: {
+    headerTop: nav.headerTop, headerHeight: nav.headerHeight,
     id: '', editing: false, type: 'EXPENSE', amount: '0', categoryId: '', subcategoryId: '',
     occurredOn: isoToday(), today: isoToday(), note: '', paymentId: '', paymentIndex: 0,
     categories: [] as any[], allCategories: [] as any[], subcategories: [] as any[], payments: [] as any[], tags: [] as any[], selectedTags: [] as string[],
-    keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'], saving: false, loading: true, loadError: '',
+    saving: false, loading: true, loadError: '',
   },
   async onLoad(query: Record<string, string>) {
     this.setData({ id: query.id || '', editing: Boolean(query.id) })

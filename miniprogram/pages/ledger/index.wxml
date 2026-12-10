@@ -1,4 +1,4 @@
-<view class="page ledger-page">
+<view class="page ledger-page" style="padding-top:{{pageTop}}px">
   <view class="doodle-head">
     <image class="head-flowers" src="/assets/doodles/flowers-branch.svg"/>
     <view class="head-title-wrap">

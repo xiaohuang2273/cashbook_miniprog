@@ -1,5 +1,6 @@
 import { request } from '../../services/api'
 import { iconPath, isoToday, money, monthRange } from '../../utils/format'
+import { getNavMetrics } from '../../utils/layout'
 
 function formatTime(iso?: string): string {
   if (!iso) return ''
@@ -10,6 +11,7 @@ function formatTime(iso?: string): string {
 
 Page({
   data: {
+    pageTop: getNavMetrics().tabPageTop,
     loading: true, month: '', totals: { income: '0.00', expense: '0.00', balance: '0.00' },
     budget: null as null | { progress: number; remaining: string; over: boolean }, todayItems: [] as any[], todayTotal: '0.00',
   },

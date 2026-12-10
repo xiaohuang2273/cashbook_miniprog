@@ -1,5 +1,6 @@
 import { request } from '../../services/api'
 import { isoToday, money, monthRange } from '../../utils/format'
+import { getNavMetrics } from '../../utils/layout'
 
 const WEEK_LABELS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 const localIso = (value: Date) => `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`
@@ -54,6 +55,7 @@ function niceTicks(maxCents: number): { ceilCents: number; ticks: string[] } {
 
 Page({
   data: {
+    pageTop: getNavMetrics().tabPageTop,
     period: 'week', mode: 'attribution', anchor: isoToday(), customStart: isoToday(), customEnd: isoToday(), rangeLabel: '',
     totals: { income: '0.00', expense: '0.00', balance: '0.00', refund: '0.00' },
     categories: [] as any[], trend: [] as any[], yTicks: ['400', '300', '200', '100', '0'],

@@ -1,8 +1,11 @@
 import { request } from '../../services/api'
 import { isoToday, money } from '../../utils/format'
+import { getNavMetrics } from '../../utils/layout'
+
+const nav = getNavMetrics()
 
 Page({
-  data: { month: isoToday().slice(0,7), total: null as any, categories: [] as any[] },
+  data: { headerTop: nav.headerTop, headerHeight: nav.headerHeight, month: isoToday().slice(0,7), total: null as any, categories: [] as any[] },
   onShow() { this.load() },
   async load() {
     try {

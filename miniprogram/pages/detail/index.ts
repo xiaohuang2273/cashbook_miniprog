@@ -1,8 +1,13 @@
 import { request } from '../../services/api'
 import { money, isoToday, uuid } from '../../utils/format'
+import { getNavMetrics } from '../../utils/layout'
+
+const nav = getNavMetrics()
 
 Page({
   data: {
+    headerTop: nav.headerTop,
+    headerHeight: nav.headerHeight,
     id: '',
     item: null as any,
     category: '',

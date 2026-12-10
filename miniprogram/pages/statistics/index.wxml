@@ -1,4 +1,4 @@
-<view class="page statistics-page">
+<view class="page statistics-page" style="padding-top:{{pageTop}}px">
   <view class="title-row">
     <image class="head-stars" src="/assets/doodles/double-stars.svg"/>
     <view class="page-title">统计</view>

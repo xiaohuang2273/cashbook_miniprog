@@ -1,4 +1,4 @@
-<view class="page home-page">
+<view class="page home-page" style="padding-top:{{pageTop}}px">
   <view class="corner-leaf"></view>
   <view class="brand">
     <view class="brand-copy">
