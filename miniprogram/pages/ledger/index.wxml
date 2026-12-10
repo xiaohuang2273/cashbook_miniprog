@@ -1,9 +1,68 @@
-<view class="page">
-  <view class="doodle"><image src="/assets/icons/handcraft-star.svg"/><view class="page-title">明细</view></view>
-  <view class="filters"><picker mode="date" fields="month" value="{{month}}" bindchange="monthChange"><view class="pill">{{month}}⌄</view></picker><view class="pill {{type===''?'active':''}}" data-type="" bindtap="switchType">全部</view><view class="pill {{type==='EXPENSE'?'active':''}}" data-type="EXPENSE" bindtap="switchType">支出</view><view class="pill {{type==='INCOME'?'active':''}}" data-type="INCOME" bindtap="switchType">收入</view></view>
-  <view class="search card"><input placeholder="搜索分类或备注" value="{{search}}" bindinput="searchInput" confirm-type="search" bindconfirm="search"/><button bindtap="search">搜索</button></view>
-  <view class="overview"><view><text>支出</text><text class="bold">￥{{totals.expense}}</text></view><view><text>收入</text><text class="bold">￥{{totals.income}}</text></view><view><text>结余</text><text class="bold">￥{{totals.balance}}</text></view></view>
-  <view wx:if="{{groups.length}}" class="groups"><view class="group card" wx:for="{{groups}}" wx:key="date"><view class="group-head"><text class="bold">{{item.label}}</text><text>收入 {{item.income}}　支出 {{item.expense}}</text></view><view class="record" wx:for="{{item.items}}" wx:for-item="record" wx:key="id" data-id="{{record.id}}" bindtap="open"><view class="record-icon"><image src="{{record.icon}}"/></view><view class="record-copy"><view><text class="bold">{{record.category}}</text><text wx:if="{{record.refundText}}" class="refund">{{record.refundText}}</text></view><text>{{record.note || '无备注'}}</text></view><view class="record-money {{record.type==='INCOME'?'green':''}}"><text class="bold">{{record.sign}}￥{{record.amount}}</text><text wx:if="{{record.refundText}}">原￥{{record.original}}</text></view></view></view></view>
+<view class="page ledger-page">
+  <view class="doodle-head">
+    <image class="head-flowers" src="/assets/doodles/flowers-branch.svg"/>
+    <view class="head-title-wrap">
+      <view class="page-title">明细</view>
+      <image class="head-spark" src="/assets/doodles/sparkles-green.svg"/>
+    </view>
+    <image class="head-cloud" src="/assets/doodles/cloud.svg"/>
+  </view>
+
+  <view class="filters">
+    <picker mode="date" fields="month" value="{{month}}" bindchange="monthChange">
+      <view class="pill month-pill">{{month}} ⌄</view>
+    </picker>
+    <view class="pill {{type===''?'active':''}}" data-type="" bindtap="switchType">全部</view>
+    <view class="pill {{type==='EXPENSE'?'active':''}}" data-type="EXPENSE" bindtap="switchType">支出</view>
+    <view class="pill {{type==='INCOME'?'active':''}}" data-type="INCOME" bindtap="switchType">收入</view>
+  </view>
+
+  <view class="search card">
+    <input placeholder="搜索分类或备注" value="{{search}}" bindinput="searchInput" confirm-type="search" bindconfirm="search"/>
+    <button bindtap="search">搜索</button>
+  </view>
+
+  <view class="overview">
+    <view class="overview-cell">
+      <text class="overview-label">支出</text>
+      <text class="overview-num bold">￥{{totals.expense}}</text>
+      <image class="overview-brush" src="/assets/doodles/brush-red.svg"/>
+    </view>
+    <view class="overview-cell">
+      <text class="overview-label">收入</text>
+      <text class="overview-num bold">￥{{totals.income}}</text>
+      <image class="overview-brush" src="/assets/doodles/brush-blue.svg"/>
+    </view>
+    <view class="overview-cell">
+      <text class="overview-label">结余</text>
+      <text class="overview-num bold">￥{{totals.balance}}</text>
+      <image class="overview-brush" src="/assets/doodles/brush-green.svg"/>
+    </view>
+  </view>
+
+  <view wx:if="{{groups.length}}" class="groups">
+    <view class="group card" wx:for="{{groups}}" wx:key="date">
+      <view class="group-head">
+        <text class="bold">{{item.label}}</text>
+        <text class="group-summary">{{item.summaryText}}</text>
+      </view>
+      <view class="record" wx:for="{{item.items}}" wx:for-item="record" wx:key="id" data-id="{{record.id}}" bindtap="open">
+        <view class="record-icon" style="background:{{record.iconBg}}"><image src="{{record.icon}}"/></view>
+        <view class="record-copy">
+          <view class="record-title">
+            <text class="bold">{{record.category}}</text>
+            <text wx:if="{{record.desc}}" class="record-desc">{{record.desc}}</text>
+          </view>
+          <text class="record-time">{{record.timeText || record.occurred_on}}</text>
+        </view>
+        <view wx:if="{{record.refundText}}" class="refund-bubble">{{record.refundText}}</view>
+        <view class="record-money {{record.type==='INCOME'?'green':''}}">
+          <text class="money-main bold">{{record.sign}}￥{{record.amount}}</text>
+          <text wx:if="{{record.refundText}}" class="money-orig">原￥{{record.original}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
   <empty-state wx:else text="这个月还没有符合条件的记录" action="记一笔" bind:action="add"/>
 </view>
 <app-nav current="ledger"/>

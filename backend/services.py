@@ -284,13 +284,28 @@ def validate_backup(payload: dict) -> dict:
     return {table: len(data[table]) for table in TABLES}
 
 
+def _order_categories(items: list[dict]) -> list[dict]:
+    inserted: set[str] = set()
+    ordered: list[dict] = []
+    deferred: list[dict] = []
+    for item in items:
+        parent_id = item.get("parent_id")
+        if not parent_id or parent_id in inserted:
+            ordered.append(item)
+            inserted.add(item["id"])
+        else:
+            deferred.append(item)
+    return ordered + deferred
+
+
 def import_backup(connection: sqlite3.Connection, payload: dict) -> None:
     validate_backup(payload)
     data = payload["data"]
     for table in reversed(TABLES):
         connection.execute(f"DELETE FROM {table}")
     for table in TABLES:
-        for item in data[table]:
+        items = _order_categories(data[table]) if table == "categories" else data[table]
+        for item in items:
             columns = list(item.keys())
             placeholders = ",".join("?" for _ in columns)
             connection.execute(f"INSERT INTO {table}({','.join(columns)}) VALUES({placeholders})", tuple(item[c] for c in columns))

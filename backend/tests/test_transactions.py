@@ -28,3 +28,33 @@ def test_soft_delete_and_restore(client):
     restored = client.post(f"/api/transactions/{item['id']}/restore")
     assert restored.status_code == 200
     assert client.get("/api/transactions").json()["count"] == 1
+
+
+def test_only_deleted_and_purge_selected_and_all(client):
+    active = create_expense(client, amount=1000, request_id="req-active")
+    trash_one = create_expense(client, amount=2000, request_id="req-trash-1")
+    trash_two = create_expense(client, amount=3000, request_id="req-trash-2")
+    client.post(f"/api/transactions/{trash_one['id']}/refunds", json={
+        "amount_cents": 500, "refunded_on": "2025-11-29", "request_id": "req-trash-1-refund",
+    })
+    assert client.delete(f"/api/transactions/{trash_one['id']}").status_code == 200
+    assert client.delete(f"/api/transactions/{trash_two['id']}").status_code == 200
+
+    only_deleted = client.get("/api/transactions?only_deleted=true").json()
+    assert only_deleted["count"] == 2
+    assert {x["id"] for x in only_deleted["items"]} == {trash_one["id"], trash_two["id"]}
+
+    assert client.post("/api/transactions/purge", json={"ids": [], "all": False}).status_code == 422
+
+    # Active transaction ID passed to purge must not be deleted
+    purged_one = client.post("/api/transactions/purge", json={"ids": [active["id"], trash_one["id"]], "all": False})
+    assert purged_one.status_code == 200
+    assert purged_one.json()["deleted_count"] == 1
+    assert client.get(f"/api/transactions/{active['id']}").status_code == 200
+    assert client.get(f"/api/transactions/{trash_one['id']}?include_deleted=true").status_code == 404
+
+    purged_all = client.post("/api/transactions/purge", json={"all": True})
+    assert purged_all.status_code == 200
+    assert purged_all.json()["deleted_count"] == 1
+    assert client.get("/api/transactions?only_deleted=true").json()["count"] == 0
+    assert client.get("/api/transactions").json()["count"] == 1

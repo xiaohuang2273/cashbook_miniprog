@@ -1,25 +1,79 @@
-import { apiBaseUrl, request } from '../../services/api'
+import { downloadFile, request } from '../../services/api'
 
 Page({
-  data: { lastFile: '', importing: false },
+  data: { lastFile: '', lastFileName: '', importing: false, exporting: false },
+  promptShare(title: string, content: string, filePath: string, fileName: string) {
+    this.setData({ lastFile: filePath, lastFileName: fileName })
+    wx.showModal({
+      title,
+      content,
+      confirmText: '立即分享',
+      cancelText: '稍后再说',
+      success: (result) => {
+        if (result.confirm) this.share()
+      },
+    })
+  },
   async exportJson() {
+    if (this.data.exporting) return
+    this.setData({ exporting: true })
     try {
       const payload = await request<any>('/api/data/export/json')
-      const file = `${wx.env.USER_DATA_PATH}/cashbook-backup-${Date.now()}.json`
-      wx.getFileSystemManager().writeFile({ filePath: file, data: JSON.stringify(payload, null, 2), encoding: 'utf8', success: () => { this.setData({ lastFile: file }); wx.showModal({ title: 'JSON 备份已生成', content: '可点击“分享最近文件”保存到聊天或电脑。', showCancel: false }) }, fail: () => wx.showToast({ title: '写入备份失败', icon: 'none' }) })
-    } catch (error) { wx.showToast({ title: (error as Error).message, icon: 'none' }) }
+      const fileName = `cashbook-backup-${Date.now()}.json`
+      const file = `${wx.env.USER_DATA_PATH}/${fileName}`
+      wx.getFileSystemManager().writeFile({
+        filePath: file,
+        data: JSON.stringify(payload, null, 2),
+        encoding: 'utf8',
+        success: () => {
+          this.promptShare(
+            'JSON 备份已生成',
+            '文件保存在小程序本地沙盒，点击“立即分享”可发送给文件传输助手或自己保存。',
+            file,
+            fileName,
+          )
+        },
+        fail: () => wx.showToast({ title: '写入备份失败', icon: 'none' }),
+      })
+    } catch (error) {
+      wx.showToast({ title: (error as Error).message, icon: 'none' })
+    } finally {
+      this.setData({ exporting: false })
+    }
   },
-  exportCsv() {
-    const token = wx.getStorageSync('cashbook-token')
-    wx.downloadFile({ url: `${apiBaseUrl}/api/data/export/csv`, header: { Authorization: `Bearer ${token}` }, success: response => {
-      if (response.statusCode !== 200) return wx.showToast({ title: 'CSV 导出失败', icon: 'none' })
-      const target = `${wx.env.USER_DATA_PATH}/cashbook-${Date.now()}.csv`
-      wx.getFileSystemManager().saveFile({ tempFilePath: response.tempFilePath, filePath: target, success: () => { this.setData({ lastFile: target }); wx.showModal({ title: 'CSV 已生成', content: '可分享至电脑后使用 Excel 打开。', showCancel: false }) } })
-    }, fail: () => wx.showToast({ title: '无法下载 CSV', icon: 'none' }) })
+  async exportCsv() {
+    if (this.data.exporting) return
+    this.setData({ exporting: true })
+    try {
+      const tempFilePath = await downloadFile('/api/data/export/csv')
+      const fileName = `cashbook-${Date.now()}.csv`
+      const target = `${wx.env.USER_DATA_PATH}/${fileName}`
+      wx.getFileSystemManager().saveFile({
+        tempFilePath,
+        filePath: target,
+        success: () => {
+          this.promptShare(
+            'CSV 已生成',
+            '文件保存在小程序本地沙盒，点击“立即分享”发到微信或电脑后可用 Excel 打开。',
+            target,
+            fileName,
+          )
+        },
+        fail: () => wx.showToast({ title: '保存 CSV 失败', icon: 'none' }),
+      })
+    } catch (error) {
+      wx.showToast({ title: (error as Error).message, icon: 'none' })
+    } finally {
+      this.setData({ exporting: false })
+    }
   },
   share() {
     if (!this.data.lastFile) return wx.showToast({ title: '请先导出文件', icon: 'none' })
-    wx.shareFileMessage({ filePath: this.data.lastFile, fail: () => wx.showToast({ title: '当前环境不支持分享文件', icon: 'none' }) })
+    wx.shareFileMessage({
+      filePath: this.data.lastFile,
+      fileName: this.data.lastFileName || undefined,
+      fail: () => wx.showToast({ title: '当前环境不支持分享文件，请在真机使用', icon: 'none' }),
+    })
   },
   importJson() {
     wx.chooseMessageFile({ count: 1, type: 'file', extension: ['json'], success: choose => {

@@ -108,3 +108,9 @@ class DevLoginInput(BaseModel):
 class ImportInput(BaseModel):
     confirm: bool = False
     payload: dict
+
+
+class PurgeTransactionsInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    ids: list[str] = Field(default_factory=list, max_length=1000)
+    all: bool = False

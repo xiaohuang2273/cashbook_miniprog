@@ -1,6 +1,19 @@
-<view class="page">
-  <view class="profile-head"><view class="chick"></view><view><view class="page-title">我的账本</view><text>单人 · 人民币 · 数据归自己</text></view></view>
+<view class="page profile-page">
+  <view class="profile-head">
+    <view class="avatar-badge">
+      <image class="profile-chick" src="/assets/mascot/chick-notebook.png" mode="aspectFit"/>
+    </view>
+    <view class="head-copy">
+      <view class="page-title">我的账本</view>
+      <text>单人 · 人民币 · 数据归自己</text>
+    </view>
+    <image class="profile-cloud" src="/assets/doodles/cloud.svg"/>
+  </view>
   <view class="menu card"><view class="menu-item" wx:for="{{items}}" wx:key="title" data-page="{{item.page}}" bindtap="go"><view class="menu-icon"><image src="/assets/icons/{{item.icon}}.svg"/></view><view><text class="bold">{{item.title}}</text><text>{{item.note}}</text></view><text>›</text></view></view>
-  <view class="privacy"><text class="bold">本地优先的个人账本</text><text>账单仅发送至你配置的 Cashbook 服务器；不接入广告、会员或外部分析服务。</text></view>
+  <view class="privacy">
+    <image class="privacy-tape" src="/assets/doodles/tape-blue.svg"/>
+    <text class="bold">本地优先的个人账本</text>
+    <text>账单仅发送至你配置的 Cashbook 服务器；不接入广告、会员或外部分析服务。</text>
+  </view>
 </view>
 <app-nav current="profile"/>

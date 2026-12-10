@@ -22,7 +22,7 @@ Page({
     wx.showModal({ title: scope === 'TOTAL' ? '设置总预算' : '设置分类预算', editable: true, placeholderText: current ? money(current) : '请输入金额（元）', success: async result => {
       if (!result.confirm) return
       const amount = Math.round(Number(result.content) * 100)
-      if (!amount) return wx.showToast({ title: '预算必须大于 0', icon: 'none' })
+      if (!Number.isInteger(amount) || amount <= 0) return wx.showToast({ title: '预算必须大于 0', icon: 'none' })
       try { await request('/api/budgets', 'PUT', { month: this.data.month, scope, category_id: categoryId, amount_cents: amount, is_active: true }); this.load() }
       catch (error) { wx.showToast({ title: (error as Error).message, icon: 'none' }) }
     } })

@@ -1,15 +1,74 @@
 <view class="page home-page">
-  <view class="brand"><view><view class="page-title">生活账本</view><view class="subtitle">记录生活的每一笔 <image src="/assets/icons/handcraft-heart.svg"/></view></view><view class="sun">⌣</view></view>
-  <view class="hero">
-    <image class="star" src="/assets/icons/handcraft-star.svg"/>
-    <view class="hero-label">{{month}}支出</view><view class="hero-money">￥{{totals.expense}}</view>
-    <view class="chick hero-chick"></view>
-    <view class="hero-bottom"><view><text>收入</text><text class="strong">￥{{totals.income}}</text></view><view class="line"></view><view><text>结余</text><text class="strong">￥{{totals.balance}}</text></view></view>
+  <view class="corner-leaf"></view>
+  <view class="brand">
+    <view class="brand-copy">
+      <view class="brand-title-row">
+        <view class="page-title">生活账本</view>
+        <image class="brand-spark" src="/assets/doodles/sparkles-green.svg"/>
+      </view>
+      <view class="subtitle">记录生活的每一笔 <image src="/assets/icons/handcraft-heart.svg"/></view>
+    </view>
+    <image class="sun-doodle" src="/assets/doodles/sun.svg"/>
   </view>
-  <view wx:if="{{budget}}" class="budget card" bindtap="openBudget"><view><text class="bold">本月预算</text><text>剩余 ￥{{budget.remaining}}</text></view><view class="progress"><view style="width:{{budget.progress}}%"></view></view></view>
-  <view class="section-head"><view class="section-title">今日支出 ￥{{todayTotal}}</view><text bindtap="openLedger">全部 ›</text></view>
-  <view wx:if="{{todayItems.length}}" class="list card"><view class="item" wx:for="{{todayItems}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail"><view class="icon"><image src="{{item.icon}}"/></view><view class="item-copy"><text class="bold">{{item.category}}</text><text>{{item.note || item.occurred_on}}</text></view><text class="strong {{item.type==='INCOME'?'green':''}}">{{item.sign}}￥{{item.amount}}</text></view></view>
+
+  <view class="hero-wrap">
+    <image class="hero-rings" src="/assets/doodles/spiral-rings.svg"/>
+    <image class="hero-flower" src="/assets/doodles/flower-white.svg"/>
+    <view class="hero">
+      <image class="hero-heart" src="/assets/icons/handcraft-heart.svg"/>
+      <view class="hero-main">
+        <view class="hero-label-row">
+          <text class="hero-label">{{month}}支出</text>
+          <image class="hero-spark" src="/assets/doodles/sparkles-yellow.svg"/>
+        </view>
+        <view class="hero-money">￥{{totals.expense}}</view>
+      </view>
+      <image class="hero-chick" src="/assets/mascot/chick-notebook.png" mode="aspectFit"/>
+      <view class="hero-bottom">
+        <view><text>收入</text><text class="strong">￥{{totals.income}}</text></view>
+        <view class="line"></view>
+        <view><text>结余</text><text class="strong">￥{{totals.balance}}</text></view>
+      </view>
+      <image class="hero-grass" src="/assets/doodles/grass-bottom.svg"/>
+    </view>
+  </view>
+
+  <view wx:if="{{budget}}" class="budget card" bindtap="openBudget">
+    <view class="budget-head">
+      <text class="bold">本月预算</text>
+      <text class="{{budget.over?'coral bold':''}}">{{budget.over?'超支':'剩余'}} ￥{{budget.remaining}}</text>
+    </view>
+    <view class="progress"><view class="{{budget.over?'over':''}}" style="width:{{budget.progress}}%"></view></view>
+  </view>
+
+  <view class="section-head">
+    <view class="today-title-wrap">
+      <text class="section-title today-title">今日支出</text>
+      <text class="today-amount">￥{{todayTotal}}</text>
+      <image class="today-spark" src="/assets/doodles/sparkles-green.svg"/>
+      <image class="today-brush" src="/assets/doodles/brush-yellow.svg"/>
+    </view>
+    <text class="see-all" bindtap="openLedger">全部 ›</text>
+  </view>
+
+  <view wx:if="{{todayItems.length}}" class="list card">
+    <view class="item" wx:for="{{todayItems}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+      <view class="icon" style="background:{{item.iconBg}}"><image src="{{item.icon}}"/></view>
+      <view class="item-copy">
+        <view class="item-line"><text class="bold">{{item.category}}</text><text wx:if="{{item.desc}}" class="item-desc">{{item.desc}}</text></view>
+        <text class="item-time">{{item.timeText || item.occurred_on}}</text>
+      </view>
+      <text class="item-amount strong {{item.type==='INCOME'?'green':''}}">{{item.sign}}￥{{item.amount}}</text>
+    </view>
+  </view>
   <empty-state wx:else text="今天还没有记录，记下第一笔吧" icon="/assets/icons/receipt-text.svg"/>
-  <button class="primary add-entry" bindtap="add">＋ 记一笔</button>
+
+  <view class="fab-bar">
+    <image class="fab-grass" src="/assets/doodles/grass-bottom.svg"/>
+    <view class="fab-wrap">
+      <image class="fab-spark" src="/assets/doodles/sparkles-yellow.svg"/>
+      <button class="primary add-entry" bindtap="add">＋ 记一笔</button>
+    </view>
+  </view>
 </view>
 <app-nav current="home"/>

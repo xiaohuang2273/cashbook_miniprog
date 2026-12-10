@@ -50,4 +50,28 @@ export async function request<T>(path: string, method: HttpMethod = 'GET', data?
   }
 }
 
+function rawDownload(path: string, token: string): Promise<{ statusCode: number; tempFilePath: string }> {
+  return new Promise((resolve, reject) => {
+    wx.downloadFile({
+      url: `${API_BASE_URL}${path}`,
+      header: { Authorization: `Bearer ${token}` },
+      success: (response) => resolve({ statusCode: response.statusCode, tempFilePath: response.tempFilePath }),
+      fail: () => reject(new Error('无法连接账本服务器，请检查网络与服务地址')),
+    })
+  })
+}
+
+export async function downloadFile(path: string): Promise<string> {
+  let token = await ensureLogin()
+  let response = await rawDownload(path, token)
+  if (response.statusCode === 401) {
+    token = await ensureLogin(true)
+    response = await rawDownload(path, token)
+  }
+  if (response.statusCode < 200 || response.statusCode >= 300) {
+    throw new Error(`下载失败（${response.statusCode}）`)
+  }
+  return response.tempFilePath
+}
+
 export const apiBaseUrl = API_BASE_URL

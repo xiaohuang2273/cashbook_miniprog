@@ -1,15 +1,103 @@
 <view class="page statistics-page">
-  <view class="title-row"><image src="/assets/icons/handcraft-star.svg"/><view class="page-title">统计</view></view>
-  <view class="period-tabs"><view class="{{period==='week'?'active':''}}" data-period="week" bindtap="selectPeriod">周</view><view class="{{period==='month'?'active':''}}" data-period="month" bindtap="selectPeriod">月</view><view class="{{period==='year'?'active':''}}" data-period="year" bindtap="selectPeriod">年</view><view class="{{period==='custom'?'active':''}}" data-period="custom" bindtap="selectPeriod">自定义</view></view>
-  <view wx:if="{{period!=='custom'}}" class="range"><picker mode="date" value="{{anchor}}" bindchange="anchorChange"><view>‹　{{rangeLabel}}　›</view></picker></view>
-  <view wx:else class="custom"><picker mode="date" value="{{customStart}}" data-field="customStart" bindchange="customChange"><view class="pill">{{customStart}}</view></picker><text>至</text><picker mode="date" value="{{customEnd}}" data-field="customEnd" bindchange="customChange"><view class="pill">{{customEnd}}</view></picker><button bindtap="customLoad">查询</button></view>
-  <view class="mode"><view class="{{mode==='attribution'?'active':''}}" data-mode="attribution" bindtap="selectMode">消费归属</view><view class="{{mode==='cashflow'?'active':''}}" data-mode="cashflow" bindtap="selectMode">资金流水</view></view>
-  <view class="totals card"><view><text>{{mode==='attribution'?'净消费':'净支出'}}</text><text class="bold">￥{{totals.expense}}</text></view><view><text>收入</text><text class="bold">￥{{totals.income}}</text></view><view><text>结余</text><text class="bold">￥{{totals.balance}}</text></view><view><text>退款</text><text class="bold blue">￥{{totals.refund}}</text></view></view>
-  <view class="section-title">分类构成</view>
-  <view wx:if="{{categories.length}}" class="category-chart card"><view class="ring-wrap"><canvas type="2d" id="ring" class="ring"></canvas><view class="ring-center"><text>支出</text><text class="bold">￥{{totals.expense}}</text></view></view><view class="legend"><view wx:for="{{categories}}" wx:key="category_id"><view class="legend-dot" style="background:{{item.color}}"></view><text class="legend-name">{{item.name}}</text><view class="legend-value"><text>￥{{item.amount}}</text><text class="bold">{{item.percent}}%</text></view></view></view></view>
+  <view class="title-row">
+    <image class="head-stars" src="/assets/doodles/double-stars.svg"/>
+    <view class="page-title">统计</view>
+    <image class="head-cloud" src="/assets/doodles/cloud.svg"/>
+  </view>
+
+  <view class="period-tabs">
+    <view class="{{period==='week'?'active':''}}" data-period="week" bindtap="selectPeriod">周</view>
+    <view class="{{period==='month'?'active':''}}" data-period="month" bindtap="selectPeriod">月</view>
+    <view class="{{period==='year'?'active':''}}" data-period="year" bindtap="selectPeriod">年</view>
+    <view class="{{period==='custom'?'active':''}}" data-period="custom" bindtap="selectPeriod">自定义</view>
+  </view>
+
+  <view wx:if="{{period!=='custom'}}" class="range">
+    <view class="range-btn" bindtap="prevPeriod">‹</view>
+    <picker mode="date" value="{{anchor}}" bindchange="anchorChange"><view class="range-text">{{rangeLabel}}</view></picker>
+    <view class="range-btn" bindtap="nextPeriod">›</view>
+  </view>
+  <view wx:else class="custom">
+    <picker mode="date" value="{{customStart}}" data-field="customStart" bindchange="customChange"><view class="pill">{{customStart}}</view></picker>
+    <text>至</text>
+    <picker mode="date" value="{{customEnd}}" data-field="customEnd" bindchange="customChange"><view class="pill">{{customEnd}}</view></picker>
+    <button bindtap="customLoad">查询</button>
+  </view>
+
+  <view class="mode">
+    <view class="{{mode==='attribution'?'active':''}}" data-mode="attribution" bindtap="selectMode">消费归属</view>
+    <view class="{{mode==='cashflow'?'active':''}}" data-mode="cashflow" bindtap="selectMode">资金流水</view>
+  </view>
+
+  <view class="totals card">
+    <view><text>{{mode==='attribution'?'净消费':'净支出'}}</text><text class="bold">￥{{totals.expense}}</text></view>
+    <view><text>收入</text><text class="bold">￥{{totals.income}}</text></view>
+    <view><text>结余</text><text class="bold">￥{{totals.balance}}</text></view>
+    <view><text>退款</text><text class="bold blue">￥{{totals.refund}}</text></view>
+  </view>
+
+  <view wx:if="{{categories.length}}" class="category-chart card">
+    <view class="ring-wrap">
+      <canvas type="2d" id="ring" class="ring"></canvas>
+      <view class="ring-center">
+        <text>支出</text>
+        <text class="bold">￥{{totals.expense}}</text>
+        <image class="ring-brush" src="/assets/doodles/brush-yellow.svg"/>
+      </view>
+      <image class="ring-flower" src="/assets/doodles/flower-pink.svg"/>
+    </view>
+    <view class="legend">
+      <view wx:for="{{categories}}" wx:key="category_id">
+        <view class="legend-dot" style="background:{{item.color}}"></view>
+        <text class="legend-name">{{item.name}}</text>
+        <view class="legend-value">
+          <text class="bold">{{item.percent}}%</text>
+          <text>￥{{item.amount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
   <empty-state wx:else text="这个周期没有可统计的支出"/>
-  <view class="section-title">支出趋势</view>
-  <view class="trend card" wx:if="{{trend.length}}"><view class="trend-legend"><text>■ 支出</text><text wx:if="{{mode==='cashflow'}}">■ 退款</text></view><scroll-view scroll-x><view class="bars"><view class="bar" wx:for="{{trend}}" wx:key="date"><view class="bar-value">{{item.amount}}</view><view class="bar-pair"><view class="bar-stick" style="height:{{item.height}}rpx"></view><view wx:if="{{mode==='cashflow'&&item.refundHeight}}" class="bar-stick refund-bar" style="height:{{item.refundHeight}}rpx"></view></view><text>{{item.label}}</text></view></view></scroll-view></view>
-  <view class="note" wx:if="{{summary.length}}"><image src="/assets/icons/handcraft-underline.svg"/><view class="note-title">本期小结</view><text wx:for="{{summary}}" wx:key="*this">{{item}}</text><view class="chick note-chick"></view></view>
+
+  <view class="trend-head">
+    <view class="trend-title-wrap">
+      <text class="section-title trend-title">{{trendTitle}}</text>
+      <image class="trend-spark" src="/assets/doodles/sparkles-green.svg"/>
+      <image class="trend-brush" src="/assets/doodles/brush-yellow.svg"/>
+    </view>
+    <view class="trend-legend"><text>■ 支出</text><text wx:if="{{mode==='cashflow'}}">■ 退款</text></view>
+  </view>
+
+  <view class="trend card" wx:if="{{trend.length}}">
+    <view class="trend-body">
+      <view class="y-axis">
+        <text wx:for="{{yTicks}}" wx:key="*this">{{item}}</text>
+      </view>
+      <scroll-view scroll-x class="bars-scroll">
+        <view class="bars">
+          <view class="bar" wx:for="{{trend}}" wx:key="date">
+            <view class="bar-pair">
+              <view class="bar-stick" style="height:{{item.height}}rpx"></view>
+              <view wx:if="{{mode==='cashflow'&&item.refundHeight}}" class="bar-stick refund-bar" style="height:{{item.refundHeight}}rpx"></view>
+            </view>
+            <text class="bar-label">{{item.label}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="note-wrap" wx:if="{{summary.length}}">
+    <image class="note-tape" src="/assets/doodles/tape-blue.svg"/>
+    <image class="note-flower" src="/assets/doodles/flower-pink.svg"/>
+    <view class="note">
+      <view class="note-title-wrap">
+        <view class="note-title">本期小结</view>
+        <image class="note-brush" src="/assets/doodles/brush-yellow.svg"/>
+      </view>
+      <text wx:for="{{summary}}" wx:key="*this">{{item}}</text>
+      <image class="note-chick" src="/assets/mascot/chick-happy.png" mode="aspectFit"/>
+    </view>
+  </view>
 </view>
 <app-nav current="statistics"/>

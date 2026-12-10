@@ -1,8 +1,24 @@
 <view class="nav-wrap">
   <view class="nav">
-    <view class="nav-item {{current==='home'?'active':''}}" data-page="home" bindtap="go"><image src="/assets/icons/house.svg"/><text>首页</text></view>
-    <view class="nav-item {{current==='ledger'?'active':''}}" data-page="ledger" bindtap="go"><image src="/assets/icons/receipt-text.svg"/><text>明细</text></view>
-    <view class="nav-item {{current==='statistics'?'active':''}}" data-page="statistics" bindtap="go"><image src="/assets/icons/chart-pie.svg"/><text>统计</text></view>
-    <view class="nav-item {{current==='profile'?'active':''}}" data-page="profile" bindtap="go"><image src="/assets/icons/user.svg"/><text>我的</text></view>
+    <view class="nav-item {{current==='home'?'active':''}}" data-page="home" bindtap="go">
+      <image src="{{current==='home'?'/assets/icons/nav-home-active.svg':'/assets/icons/nav-home.svg'}}"/>
+      <text>首页</text>
+      <view wx:if="{{current==='home'}}" class="nav-bar"></view>
+    </view>
+    <view class="nav-item {{current==='ledger'?'active':''}}" data-page="ledger" bindtap="go">
+      <image src="{{current==='ledger'?'/assets/icons/nav-ledger-active.svg':'/assets/icons/nav-ledger.svg'}}"/>
+      <text>明细</text>
+      <view wx:if="{{current==='ledger'}}" class="nav-bar"></view>
+    </view>
+    <view class="nav-item {{current==='statistics'?'active':''}}" data-page="statistics" bindtap="go">
+      <image src="{{current==='statistics'?'/assets/icons/nav-stats-active.svg':'/assets/icons/nav-stats.svg'}}"/>
+      <text>统计</text>
+      <view wx:if="{{current==='statistics'}}" class="nav-bar"></view>
+    </view>
+    <view class="nav-item {{current==='profile'?'active':''}}" data-page="profile" bindtap="go">
+      <image src="{{current==='profile'?'/assets/icons/nav-profile-active.svg':'/assets/icons/nav-profile.svg'}}"/>
+      <text>我的</text>
+      <view wx:if="{{current==='profile'}}" class="nav-bar"></view>
+    </view>
   </view>
 </view>

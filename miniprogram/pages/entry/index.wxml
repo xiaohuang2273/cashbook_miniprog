@@ -1,19 +1,81 @@
 <view class="page entry-page">
-  <view class="header-row"><button class="back" bindtap="back">‹</button><view class="page-title">{{editing?'编辑账单':'记一笔'}}</view><view class="spacer"></view></view>
-  <view class="type-tabs"><view class="{{type==='EXPENSE'?'active':''}}" data-type="EXPENSE" bindtap="switchType">支出</view><view class="{{type==='INCOME'?'active':''}}" data-type="INCOME" bindtap="switchType">收入</view></view>
-  <view class="amount"><text>￥</text>{{amount}}</view>
+  <view class="header-row">
+    <button class="back" bindtap="back">‹</button>
+    <view class="title-wrap">
+      <view class="page-title">{{editing?'编辑账单':'记一笔'}}</view>
+      <image class="title-spark" src="/assets/doodles/sparkles-yellow.svg"/>
+    </view>
+    <view class="spacer"></view>
+  </view>
+
+  <view class="type-tabs-wrap">
+    <image class="tab-spark" src="/assets/doodles/sparkles-yellow.svg"/>
+    <view class="type-tabs">
+      <view class="{{type==='EXPENSE'?'active':''}}" data-type="EXPENSE" bindtap="switchType">支出</view>
+      <view class="{{type==='INCOME'?'active':''}}" data-type="INCOME" bindtap="switchType">收入</view>
+    </view>
+  </view>
+
+  <view class="amount-wrap">
+    <view class="amount"><text>￥</text>{{amount}}</view>
+    <image class="amount-spark" src="/assets/doodles/sparkles-blue.svg"/>
+    <image class="amount-brush" src="/assets/doodles/brush-yellow.svg"/>
+  </view>
+
   <view wx:if="{{loading}}" class="load-state"><text>正在加载分类和支付方式…</text></view>
   <view wx:elif="{{loadError}}" class="load-state error"><image src="/assets/icons/rotate-ccw.svg"/><text>{{loadError}}</text><button class="secondary" bindtap="retry">重新加载</button></view>
   <view wx:else class="entry-content">
-  <view class="categories"><view class="category {{item.selected?'selected':''}}" wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseCategory"><view style="background:{{item.color}}33"><image src="{{item.iconPath}}"/></view><text>{{item.name}}</text></view></view>
-  <scroll-view wx:if="{{subcategories.length}}" class="sub-scroll" scroll-x><view class="subs"><view class="pill {{item.selected?'selected':''}}" wx:for="{{subcategories}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseSub">{{item.name}}</view></view></scroll-view>
-  <view class="details card">
-    <picker mode="date" value="{{occurredOn}}" end="{{today}}" bindchange="dateChange"><view class="form-row"><image src="/assets/icons/calendar-days.svg"/><text class="form-label">日期</text><text class="form-control">{{occurredOn}}</text><text>›</text></view></picker>
-    <view class="form-row"><image src="/assets/icons/pencil.svg"/><text class="form-label">备注</text><input class="form-control" value="{{note}}" maxlength="500" placeholder="可选" bindinput="noteInput"/></view>
-    <picker range="{{payments}}" range-key="name" value="{{paymentIndex}}" bindchange="paymentChange"><view class="form-row"><image src="/assets/icons/wallet.svg"/><text class="form-label">支付方式</text><text class="form-control">{{payments[paymentIndex].name || '未指定'}}</text><text>›</text></view></picker>
-  </view>
-  <view wx:if="{{tags.length}}" class="tag-row"><view class="tag {{item.selected?'selected':''}}" wx:for="{{tags}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleTag"># {{item.name}}</view></view>
-  <view class="keypad"><button wx:for="{{keys}}" wx:key="index" data-key="{{item}}" bindtap="key" class="{{item==='⌫'?'delete':''}}">{{item}}</button></view>
-  <view class="save-bar"><button class="primary confirm" bindtap="save" loading="{{saving}}" disabled="{{saving}}">{{editing?'确认更新':'确认记账'}}</button></view>
+    <scroll-view scroll-y class="categories-scroll">
+      <view class="categories">
+        <view class="category {{item.selected?'selected':''}}" wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseCategory">
+          <view class="cat-badge" style="background:{{item.color}}28">
+            <image wx:if="{{item.selected}}" class="cat-spark" src="/assets/doodles/sparkles-yellow.svg"/>
+            <image class="cat-icon" src="{{item.iconPath}}"/>
+          </view>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <scroll-view wx:if="{{subcategories.length}}" class="sub-scroll" scroll-x>
+      <view class="subs">
+        <view class="pill {{item.selected?'selected':''}}" wx:for="{{subcategories}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseSub">{{item.name}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="details card">
+      <picker mode="date" value="{{occurredOn}}" end="{{today}}" bindchange="dateChange">
+        <view class="form-row"><image src="/assets/icons/calendar-days.svg"/><text class="form-label">日期</text><text class="form-control">{{occurredOn}}</text><text class="chevron">›</text></view>
+      </picker>
+      <view class="form-row"><image src="/assets/icons/pencil.svg"/><text class="form-label">备注</text><input class="form-control" value="{{note}}" maxlength="500" placeholder="写点什么（可选）" bindinput="noteInput"/></view>
+      <picker range="{{payments}}" range-key="name" value="{{paymentIndex}}" bindchange="paymentChange">
+        <view class="form-row"><image src="/assets/icons/wallet.svg"/><text class="form-label">支付方式</text><text class="form-control">{{payments[paymentIndex].name || '未指定'}}</text><text class="chevron">›</text></view>
+      </picker>
+    </view>
+
+    <scroll-view wx:if="{{tags.length}}" class="tag-scroll" scroll-x>
+      <view class="tag-row">
+        <view class="tag {{item.selected?'selected':''}}" wx:for="{{tags}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleTag"># {{item.name}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="keypad">
+      <button class="key" data-key="1" bindtap="key">1</button>
+      <button class="key" data-key="2" bindtap="key">2</button>
+      <button class="key" data-key="3" bindtap="key">3</button>
+      <button class="key delete" data-key="⌫" bindtap="key">⌫</button>
+
+      <button class="key" data-key="4" bindtap="key">4</button>
+      <button class="key" data-key="5" bindtap="key">5</button>
+      <button class="key" data-key="6" bindtap="key">6</button>
+      <button class="key save-key" bindtap="save" loading="{{saving}}" disabled="{{saving}}">{{editing?'更新':'保存'}}</button>
+
+      <button class="key" data-key="7" bindtap="key">7</button>
+      <button class="key" data-key="8" bindtap="key">8</button>
+      <button class="key" data-key="9" bindtap="key">9</button>
+
+      <button class="key" data-key="." bindtap="key">.</button>
+      <button class="key zero-key" data-key="0" bindtap="key">0</button>
+    </view>
   </view>
 </view>

@@ -47,3 +47,14 @@ def test_invalid_category_reference_is_rejected_before_import(client):
     backup["data"]["transactions"][0]["category_id"] = "missing-category"
     result = client.post("/api/data/import/preview", json={"payload": backup})
     assert result.status_code == 422
+
+
+def test_import_succeeds_when_child_categories_precede_parents(client):
+    create_expense(client)
+    backup = client.get("/api/data/export/json").json()
+    reordered = deepcopy(backup)
+    reordered["data"]["categories"].sort(key=lambda item: item["parent_id"] is None)
+    assert reordered["data"]["categories"][0]["parent_id"] is not None
+    result = client.post("/api/data/import", json={"payload": reordered, "confirm": True})
+    assert result.status_code == 200
+    assert client.get("/api/transactions").json()["count"] == 1

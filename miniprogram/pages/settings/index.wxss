@@ -1,2 +1,11 @@
 .spacer{width:72rpx}.tabs{white-space:nowrap;margin-bottom:24rpx}.tab-row{display:inline-flex;gap:12rpx}.tab-row view{padding:16rpx 30rpx;border:2rpx solid #FFCA28;border-radius:34rpx;background:white}.tab-row .active{background:#FFCA28;font-weight:800}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15rpx;margin:18rpx 0}.toolbar>text{font-size:22rpx;color:#8D817B}.toolbar>view{display:flex;gap:8rpx}.toolbar button,.row button{padding:0 18rpx;border-radius:24rpx;background:#FFCA28;font-size:22rpx;line-height:58rpx}.list{overflow:hidden}.row{display:flex;align-items:center;gap:16rpx;min-height:100rpx;padding:14rpx 22rpx;border-bottom:2rpx solid #F4EEE6}.row.disabled{opacity:.45}.icon{width:58rpx;height:58rpx;padding:10rpx;border-radius:18rpx;background:#FFF4BD}.icon image{width:100%;height:100%}.color{width:28rpx;height:28rpx;border-radius:50%}.copy{flex:1;display:flex;flex-direction:column;gap:5rpx}.copy text{font-size:22rpx;color:#8D817B}
 .row.child{padding-left:60rpx}.row.child .icon{width:50rpx;height:50rpx;background:#F7F3ED}.row.child .copy .bold{font-size:25rpx}
+.trash-bar{display:flex;align-items:center;justify-content:space-between;gap:12rpx;margin-bottom:18rpx}
+.trash-actions{display:flex;gap:12rpx}
+.trash-bar button{padding:0 22rpx;border-radius:26rpx;font-size:24rpx;line-height:60rpx}
+.ghost-btn{background:#fff;border:2rpx solid #FFCA28;color:#35241D}
+.danger-btn{background:#fff;border:2rpx solid #FF786B;color:#E94E45}
+.danger-solid-btn{background:#FF786B;color:#fff;font-weight:700}
+.row.selected{background:#FFFDF0}
+.check{width:42rpx;height:42rpx;border-radius:50%;border:3rpx solid #D5C8BC;display:flex;align-items:center;justify-content:center;font-size:24rpx;font-weight:900;color:#35241D;background:#fff;flex-shrink:0}
+.check.checked{border-color:#FFCA28;background:#FFCA28}

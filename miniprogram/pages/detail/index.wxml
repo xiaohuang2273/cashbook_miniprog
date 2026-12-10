@@ -5,4 +5,24 @@
   <view wx:if="{{item.refunds.length}}"><view class="section-title">退款记录</view><view class="refund-list card"><view class="refund-row {{refund.deleted_at?'deleted':''}}" wx:for="{{item.refunds}}" wx:for-item="refund" wx:key="id" data-id="{{refund.id}}" bindtap="refundAction"><view><text class="bold">+￥{{refund.amountText}}</text><text>{{refund.refunded_on}} {{refund.deleted_at?'（已撤销）':''}}</text></view><text>{{refund.deleted_at?'恢复':'撤销'}} ›</text></view></view></view>
   <view wx:if="{{!deleted}}" class="actions {{item.type==='EXPENSE'?'has-refund':'simple'}}"><button class="secondary edit-action" bindtap="edit">编辑</button><button wx:if="{{item.type==='EXPENSE'}}" class="secondary" bindtap="refund">记录退款</button><button class="secondary danger" bindtap="remove">删除</button></view>
   <button wx:else class="primary" bindtap="restore">从回收站恢复</button>
+  <view wx:if="{{refundModalOpen}}" class="modal-mask" bindtap="closeRefundModal">
+    <view class="modal-card card" catchtap="noop">
+      <view class="modal-title">{{refundModalTitle}}</view>
+      <view class="modal-hint">本次最多可退 ￥{{refundMaxText}}</view>
+      <view class="modal-field">
+        <text class="modal-label">退款金额</text>
+        <input class="modal-input" type="digit" value="{{refundAmount}}" placeholder="请输入退款金额（元）" bindinput="refundAmountInput"/>
+      </view>
+      <view class="modal-field">
+        <text class="modal-label">到账日期</text>
+        <picker mode="date" value="{{refundDate}}" start="{{item.occurred_on}}" end="{{today}}" bindchange="refundDateChange">
+          <view class="modal-picker">{{refundDate}} ›</view>
+        </picker>
+      </view>
+      <view class="modal-actions">
+        <button class="secondary" bindtap="closeRefundModal" disabled="{{refundSaving}}">取消</button>
+        <button class="primary" bindtap="submitRefund" loading="{{refundSaving}}">确认保存</button>
+      </view>
+    </view>
+  </view>
 </view>

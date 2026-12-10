@@ -1,10 +1,17 @@
 import { request } from '../../services/api'
 import { iconPath, isoToday, money, monthRange } from '../../utils/format'
 
+function formatTime(iso?: string): string {
+  if (!iso) return ''
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return ''
+  return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
+}
+
 Page({
   data: {
     loading: true, month: '', totals: { income: '0.00', expense: '0.00', balance: '0.00' },
-    budget: null as null | { progress: number; remaining: string }, todayItems: [] as any[], todayTotal: '0.00',
+    budget: null as null | { progress: number; remaining: string; over: boolean }, todayItems: [] as any[], todayTotal: '0.00',
   },
   onShow() { this.load() },
   async load() {
@@ -17,16 +24,31 @@ Page({
         request<any>('/api/bootstrap'),
       ])
       const categories = new Map<string, any>(bootstrap.categories.map((item: any) => [item.id, item]))
-      const decorate = (item: any) => ({
-        ...item, amount: money(item.net_amount_cents), sign: item.type === 'INCOME' ? '+' : '−',
-        category: categories.get(item.category_id)?.name || '', icon: iconPath(categories.get(item.category_id)?.icon),
-      })
+      const decorate = (item: any) => {
+        const category = categories.get(item.category_id)
+        const sub = item.subcategory_id ? categories.get(item.subcategory_id)?.name : ''
+        const desc = item.note || sub || ''
+        return {
+          ...item,
+          amount: money(item.net_amount_cents),
+          sign: item.type === 'INCOME' ? '+' : '−',
+          category: category?.name || '',
+          desc,
+          timeText: formatTime(item.created_at),
+          icon: iconPath(category?.icon),
+          iconBg: `${category?.color || '#FFD84D'}33`,
+        }
+      }
       const allTodayItems = today.items.map(decorate)
       this.setData({
         loading: false,
         totals: { income: money(report.totals.income_cents), expense: money(report.totals.expense_cents), balance: money(report.totals.balance_cents) },
-        budget: report.budget ? { progress: Math.min(Math.round(report.budget.progress * 100), 100), remaining: money(report.budget.remaining_cents) } : null,
-        todayItems: allTodayItems.slice(0, 2),
+        budget: report.budget ? {
+          progress: Math.min(Math.round(report.budget.progress * 100), 100),
+          remaining: money(Math.abs(report.budget.remaining_cents)),
+          over: report.budget.remaining_cents < 0,
+        } : null,
+        todayItems: allTodayItems,
         todayTotal: money(allTodayItems.reduce((sum: number, item: any) => sum + (item.type === 'EXPENSE' ? item.net_amount_cents : 0), 0)),
       })
     } catch (error) {

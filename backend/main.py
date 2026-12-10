@@ -18,7 +18,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from db import connect, init_db, rows, transaction
 from models import (
     BudgetInput, CategoryInput, DevLoginInput, ImportInput, LoginInput, NamedInput,
-    PaymentInput, RefundInput, RefundUpdate, TemplateInput, TransactionInput, TransactionUpdate,
+    PaymentInput, PurgeTransactionsInput, RefundInput, RefundUpdate, TemplateInput,
+    TransactionInput, TransactionUpdate,
 )
 from services import (
     as_date, csv_export, export_backup, fail, get_row, import_backup, new_id, now_iso, report,
@@ -143,10 +144,14 @@ def list_transactions(
     connection: DB, start: str | None = None, end: str | None = None, type: str | None = None,
     category_id: str | None = None, payment_method_id: str | None = None, tag_id: str | None = None,
     search: str | None = None, refund_status: str | None = None, include_deleted: bool = False,
+    only_deleted: bool = False,
     sort: str = Query("date_desc", pattern="^(date_desc|date_asc|amount_desc|amount_asc)$"),
     limit: int = Query(200, ge=1, le=1000), offset: int = Query(0, ge=0),
 ):
-    clauses = ["1=1"] if include_deleted else ["x.deleted_at IS NULL"]
+    if only_deleted:
+        clauses = ["x.deleted_at IS NOT NULL"]
+    else:
+        clauses = ["1=1"] if include_deleted else ["x.deleted_at IS NULL"]
     params: list = []
     for column, value, operator in [("x.occurred_on", start, ">="), ("x.occurred_on", end, "<="), ("x.type", type, "="), ("x.category_id", category_id, "="), ("x.payment_method_id", payment_method_id, "=")]:
         if value:
@@ -160,7 +165,7 @@ def list_transactions(
         params += [f"%{search}%", f"%{search}%"]
     order = {"date_desc": "x.occurred_on DESC,x.created_at DESC", "date_asc": "x.occurred_on,x.created_at", "amount_desc": "x.amount_cents DESC", "amount_asc": "x.amount_cents"}[sort]
     ids = rows(connection, f"SELECT x.id FROM transactions x JOIN categories c ON c.id=x.category_id WHERE {' AND '.join(clauses)} ORDER BY {order} LIMIT ? OFFSET ?", tuple(params + [limit, offset]))
-    result = [transaction_view(connection, item["id"], include_deleted) for item in ids]
+    result = [transaction_view(connection, item["id"], include_deleted or only_deleted) for item in ids]
     if refund_status:
         result = [item for item in result if item["refund_status"] == refund_status]
     return {"items": result, "count": len(result)}
@@ -183,6 +188,33 @@ def create_transaction(body: TransactionInput, connection: DB):
         """, (item_id, body.type, body.amount_cents, body.category_id, body.subcategory_id, occurred_on, body.payment_method_id, body.note.strip(), timestamp, timestamp, body.request_id))
         connection.executemany("INSERT INTO transaction_tags(transaction_id,tag_id) VALUES(?,?)", [(item_id, tag_id) for tag_id in body.tag_ids])
     return transaction_view(connection, item_id)
+
+
+@api.post("/transactions/purge")
+def purge_transactions(body: PurgeTransactionsInput, connection: DB):
+    if not body.all and not body.ids:
+        fail(422, "请选择要彻底删除的回收站账单")
+    with transaction(connection, immediate=True):
+        if body.all:
+            target_ids = [
+                row["id"]
+                for row in connection.execute("SELECT id FROM transactions WHERE deleted_at IS NOT NULL").fetchall()
+            ]
+        else:
+            unique_ids = list(dict.fromkeys(body.ids))
+            placeholders = ",".join("?" for _ in unique_ids)
+            target_ids = [
+                row["id"]
+                for row in connection.execute(
+                    f"SELECT id FROM transactions WHERE deleted_at IS NOT NULL AND id IN ({placeholders})",
+                    tuple(unique_ids),
+                ).fetchall()
+            ]
+        if target_ids:
+            placeholders = ",".join("?" for _ in target_ids)
+            connection.execute(f"DELETE FROM refunds WHERE transaction_id IN ({placeholders})", tuple(target_ids))
+            connection.execute(f"DELETE FROM transactions WHERE id IN ({placeholders})", tuple(target_ids))
+    return {"ok": True, "deleted_count": len(target_ids)}
 
 
 @api.get("/transactions/{item_id}")

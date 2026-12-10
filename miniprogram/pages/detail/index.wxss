@@ -34,3 +34,13 @@
   .detail>view { padding:16rpx 0; }
   .actions { margin-top:20rpx; }
 }
+.modal-mask { position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:36rpx; background:rgba(53,36,29,.42); }
+.modal-card { width:100%; padding:34rpx 30rpx 30rpx; background:#FFFCF5; }
+.modal-title { font-size:34rpx; font-weight:900; text-align:center; }
+.modal-hint { margin:8rpx 0 24rpx; font-size:23rpx; color:#8D817B; text-align:center; }
+.modal-field { display:flex; align-items:center; justify-content:space-between; gap:18rpx; min-height:88rpx; padding:0 22rpx; margin-bottom:16rpx; border-radius:20rpx; background:#fff; border:2rpx solid #F4EEE6; }
+.modal-label { font-size:26rpx; font-weight:700; color:#35241D; flex-shrink:0; }
+.modal-input { flex:1; text-align:right; font-size:30rpx; font-weight:800; color:#35241D; }
+.modal-picker { font-size:28rpx; font-weight:700; color:#35241D; text-align:right; }
+.modal-actions { display:grid; grid-template-columns:1fr 1fr; gap:16rpx; margin-top:26rpx; }
+.modal-actions button { width:100%; font-size:28rpx; }
