@@ -53,12 +53,25 @@ function niceTicks(maxCents: number): { ceilCents: number; ticks: string[] } {
   }
 }
 
+function buildRingGradient(categories: Array<{ color: string; ratio: number }>): string {
+  if (!categories.length) return '#FFF4BD'
+  let acc = 0
+  const stops: string[] = []
+  categories.forEach((item, index) => {
+    const start = acc
+    const end = index === categories.length - 1 ? 100 : Math.min(100, acc + item.ratio * 100)
+    stops.push(`${item.color} ${start.toFixed(2)}% ${end.toFixed(2)}%`)
+    acc = end
+  })
+  return `conic-gradient(${stops.join(', ')})`
+}
+
 Page({
   data: {
     pageTop: getNavMetrics().tabPageTop,
     period: 'week', mode: 'attribution', anchor: isoToday(), customStart: isoToday(), customEnd: isoToday(), rangeLabel: '',
     totals: { income: '0.00', expense: '0.00', balance: '0.00', refund: '0.00' },
-    categories: [] as any[], trend: [] as any[], yTicks: ['400', '300', '200', '100', '0'],
+    categories: [] as any[], ringGradient: '#FFF4BD', trend: [] as any[], yTicks: ['400', '300', '200', '100', '0'],
     trendTitle: '每日支出趋势', summary: [] as string[], loading: true,
   },
   onShow() { this.load() },
@@ -93,36 +106,10 @@ Page({
         yTicks: ticks,
         totals: { income: money(result.totals.income_cents), expense: money(result.totals.expense_cents), balance: money(result.totals.balance_cents), refund: money(result.totals.refund_cents) },
         categories,
+        ringGradient: buildRingGradient(categories),
         trend,
         summary: result.summary,
-      }, () => this.drawRing(categories))
-    } catch (error) { this.setData({ loading: false }); wx.showToast({ title: (error as Error).message, icon: 'none' }) }
-  },
-  drawRing(categories: any[]) {
-    wx.createSelectorQuery().in(this).select('#ring').fields({ node: true, size: true }).exec((result: any[]) => {
-      const target = result[0]
-      if (!target?.node || !target.width || !target.height) return
-      const canvas = target.node
-      const ratio = wx.getWindowInfo().pixelRatio
-      canvas.width = Math.round(target.width * ratio)
-      canvas.height = Math.round(target.height * ratio)
-      const ctx = canvas.getContext('2d')
-      ctx.scale(ratio, ratio)
-      const centerX = target.width / 2
-      const centerY = target.height / 2
-      const lineWidth = Math.min(target.width, target.height) * .25
-      const radius = (Math.min(target.width, target.height) - lineWidth) / 2 - 2
-      let angle = -Math.PI / 2
-      categories.forEach(item => {
-        const next = angle + item.ratio * Math.PI * 2
-        ctx.strokeStyle = item.color
-        ctx.lineWidth = lineWidth
-        ctx.lineCap = 'butt'
-        ctx.beginPath()
-        ctx.arc(centerX, centerY, radius, angle, next)
-        ctx.stroke()
-        angle = next
       })
-    })
+    } catch (error) { this.setData({ loading: false }); wx.showToast({ title: (error as Error).message, icon: 'none' }) }
   },
 })

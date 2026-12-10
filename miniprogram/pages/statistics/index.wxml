@@ -38,11 +38,12 @@
 
   <view wx:if="{{categories.length}}" class="category-chart card">
     <view class="ring-wrap">
-      <canvas type="2d" id="ring" class="ring"></canvas>
-      <view class="ring-center">
-        <text>支出</text>
-        <text class="bold">￥{{totals.expense}}</text>
-        <image class="ring-brush" src="/assets/doodles/brush-yellow.svg"/>
+      <view class="ring" style="background:{{ringGradient}}">
+        <view class="ring-hole">
+          <text class="ring-label">支出</text>
+          <text class="ring-total bold">￥{{totals.expense}}</text>
+          <image class="ring-brush" src="/assets/doodles/brush-yellow.svg"/>
+        </view>
       </view>
       <image class="ring-flower" src="/assets/doodles/flower-pink.svg"/>
     </view>

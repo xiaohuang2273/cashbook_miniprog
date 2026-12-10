@@ -28,13 +28,13 @@
 .totals .blue { color: #159FE0; }
 
 .category-chart { display: flex; align-items: center; gap: 24rpx; min-height: 296rpx; padding: 26rpx 24rpx; }
-.ring-wrap { position: relative; width: 246rpx; height: 246rpx; flex: none; }
-.ring { display: block; width: 246rpx; height: 246rpx; }
-.ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
-.ring-center>text:first-child { color: #8D817B; font-size: 22rpx; font-weight: 700; }
-.ring-wrap .bold { max-width: 170rpx; overflow: hidden; text-overflow: ellipsis; font-size: 28rpx; font-weight: 900; white-space: nowrap; }
-.ring-brush { width: 112rpx; height: 14rpx; margin-top: 2rpx; }
-.ring-flower { position: absolute; right: -8rpx; bottom: -10rpx; width: 52rpx; height: 52rpx; pointer-events: none; }
+.ring-wrap { position: relative; width: 252rpx; height: 252rpx; flex: none; }
+.ring { display: flex; align-items: center; justify-content: center; width: 252rpx; height: 252rpx; border-radius: 50%; }
+.ring-hole { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 150rpx; height: 150rpx; border-radius: 50%; background: #fff; }
+.ring-label { color: #8D817B; font-size: 21rpx; font-weight: 700; }
+.ring-total { max-width: 138rpx; overflow: hidden; text-overflow: ellipsis; font-size: 25rpx; font-weight: 900; white-space: nowrap; color: #35241D; }
+.ring-brush { width: 96rpx; height: 12rpx; margin-top: 2rpx; }
+.ring-flower { position: absolute; z-index: 2; right: -6rpx; bottom: -8rpx; width: 52rpx; height: 52rpx; pointer-events: none; }
 
 .legend { min-width: 0; flex: 1; }
 .legend>view { display: flex; min-width: 0; align-items: center; gap: 10rpx; padding: 9rpx 0; border-bottom: 2rpx solid #F7F1EA; }
@@ -76,5 +76,6 @@
 @media (max-width:360px) {
   .category-chart { gap: 14rpx; padding: 22rpx 16rpx; }
   .ring-wrap, .ring { width: 210rpx; height: 210rpx; }
+  .ring-hole { width: 126rpx; height: 126rpx; }
   .legend-name { max-width: 90rpx; }
 }
