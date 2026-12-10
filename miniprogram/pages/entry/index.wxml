@@ -46,9 +46,7 @@
     </scroll-view>
 
     <view class="details card">
-      <picker mode="date" value="{{occurredOn}}" end="{{today}}" bindchange="dateChange">
-        <view class="form-row"><image src="/assets/icons/calendar-days.svg"/><text class="form-label">日期</text><text class="form-control">{{occurredOn}}</text><text class="chevron">›</text></view>
-      </picker>
+      <view class="form-row" bindtap="openCalendar"><image src="/assets/icons/calendar-days.svg"/><text class="form-label">日期</text><text class="form-control date-val">{{dateLabel}}</text><text class="chevron">›</text></view>
       <view class="form-row"><image src="/assets/icons/pencil.svg"/><text class="form-label">备注</text><input class="form-control" value="{{note}}" maxlength="500" placeholder="写点什么（可选）" bindinput="noteInput"/></view>
       <picker range="{{payments}}" range-key="name" value="{{paymentIndex}}" bindchange="paymentChange">
         <view class="form-row"><image src="/assets/icons/wallet.svg"/><text class="form-label">支付方式</text><text class="form-control">{{payments[paymentIndex].name || '未指定'}}</text><text class="chevron">›</text></view>
@@ -78,6 +76,37 @@
 
       <view class="key" hover-class="key-hover" hover-stay-time="60" data-key="." bindtap="key">.</view>
       <view class="key zero-key" hover-class="key-hover" hover-stay-time="60" data-key="0" bindtap="key">0</view>
+    </view>
+  </view>
+
+  <view wx:if="{{calendarOpen}}" class="cal-mask" bindtap="closeCalendar">
+    <view class="cal-sheet card" catchtap="noop">
+      <view class="cal-head">
+        <view class="cal-nav" bindtap="prevCalMonth">‹</view>
+        <view class="cal-title">{{calTitle}}</view>
+        <view class="cal-nav {{canNextMonth?'':'disabled'}}" bindtap="nextCalMonth">›</view>
+      </view>
+      <view class="cal-quick">
+        <view class="cal-chip" data-offset="0" bindtap="pickQuickDay">今天</view>
+        <view class="cal-chip" data-offset="-1" bindtap="pickQuickDay">昨天</view>
+        <view class="cal-chip" data-offset="-2" bindtap="pickQuickDay">前天</view>
+      </view>
+      <view class="cal-weeks">
+        <text>一</text><text>二</text><text>三</text><text>四</text><text>五</text><text>六</text><text>日</text>
+      </view>
+      <view class="cal-grid">
+        <view
+          class="cal-cell {{item.empty?'empty':''}} {{item.disabled?'disabled':''}} {{item.selected?'selected':''}} {{item.isToday?'today':''}}"
+          wx:for="{{calDays}}"
+          wx:key="key"
+          data-iso="{{item.iso}}"
+          data-disabled="{{item.disabled}}"
+          bindtap="pickCalDay"
+        >
+          <text wx:if="{{!item.empty}}">{{item.day}}</text>
+          <view wx:if="{{item.isToday && !item.selected}}" class="today-dot"></view>
+        </view>
+      </view>
     </view>
   </view>
 </view>
